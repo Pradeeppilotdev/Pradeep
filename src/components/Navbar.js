@@ -26,6 +26,7 @@ export default function Navbar() {
         <div className="nav-right">
           <div className="nav-links">
             <a href="#work" onClick={e => handleClick(e, 'work')}>Work</a>
+            <a href="/builds">Builds</a>
             <a href="#about" onClick={e => handleClick(e, 'about')}>About</a>
             <a href="#contact" onClick={e => handleClick(e, 'contact')}>Contact</a>
           </div>

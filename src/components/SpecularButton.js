@@ -102,6 +102,7 @@ const SpecularButton = ({
     if (!btn || !fx) return
 
     const dpr = window.devicePixelRatio || 1
+    const coarse = window.matchMedia('(pointer: coarse)').matches
     const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr })
     const gl = renderer.gl
     gl.clearColor(0, 0, 0, 0)
@@ -156,6 +157,7 @@ const SpecularButton = ({
     let pointerAngle = null
     let proximityT = 0
     const onPointerMove = e => {
+      if (coarse) return
       const rect = btn.getBoundingClientRect()
       const cx = rect.left + rect.width / 2
       const cy = rect.top + rect.height / 2
@@ -174,7 +176,7 @@ const SpecularButton = ({
       const t = Math.max(0, 1 - dist / Math.max(propsRef.current.proximity, 1))
       proximityT = t * t * (3 - 2 * t)
     }
-    window.addEventListener('pointermove', onPointerMove)
+    if (!coarse) window.addEventListener('pointermove', onPointerMove)
 
     let angle = 2.4
     let idleAngle = 2.4
@@ -191,14 +193,18 @@ const SpecularButton = ({
       last = now
       const p = propsRef.current
 
-      idleAngle += p.speed * dt
+      if (!coarse) {
+        idleAngle += p.speed * dt
+      }
       const steer = p.followMouse && pointerAngle != null && (!p.autoAnimate || proximityT > 0)
       const target = steer ? pointerAngle : idleAngle
       const diff = ((target - angle + Math.PI * 3) % (Math.PI * 2)) - Math.PI
       angle += diff * (1 - Math.exp(-dt * 7))
 
-      // Shine fades in with pointer proximity unless autoAnimate keeps it on
-      const brightTarget = p.autoAnimate ? 1 : proximityT
+      // Shine fades in with pointer proximity unless autoAnimate keeps it on.
+      // On touch devices the light stays at a fixed moderate level so the rim
+      // catches a steady side shine without pulsing under the thumb.
+      const brightTarget = p.autoAnimate ? 1 : coarse ? 0.35 : proximityT
       bright += (brightTarget - bright) * (1 - Math.exp(-dt * 8))
 
       lineC.set(p.lineColor)

@@ -1,0 +1,123 @@
+export const projects = [
+  {
+    index: '01',
+    name: 'ArcZK',
+    context: 'Live · Arc testnet',
+    isLive: true,
+    media: { poster: '/arczk-preview.png', video: '/arczkscreenrecord.mp4' },
+    poster: '/arczk-preview.png',
+    tagline: 'Money only settles once the work is provably done.',
+    desc: "A ZK-gated USDC escrow protocol on Circle's Arc testnet. Work is verified with a Groth16 proof before funds settle — no trusted third party checking the output.",
+    highlight: '4 Solidity contracts + a Circom circuit with Poseidon hashing, proved entirely in-browser via snarkjs.',
+    tags: ['Solidity', 'Circom / ZK-SNARKs', 'snarkjs', 'React · wagmi'],
+    links: [
+      { label: 'Live app', url: 'https://arczk.vercel.app' },
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/ArcProof' },
+    ],
+  },
+  {
+    index: '02',
+    name: 'OnChain Roamers',
+    context: 'Side project · IoT + Hyperledger',
+    media: {
+      images: [
+        '/onchainroamers0.jpeg',
+        '/onchainroamers1.jpeg',
+        '/onchainroamers2.jpeg',
+        '/onchainroamers3.jpeg',
+      ],
+    },
+    poster: '/onchainroamers0.jpeg',
+    tagline: 'IoT devices that pay automatically when checkpoints are met.',
+    desc: 'A Hyperledger Fabric network wired to ESP32 IoT hardware — devices report status on-chain via a webhook pipeline, and payments release automatically once conditions are verified, no manual settlement step.',
+    highlight: 'ESP32 devices push signed status updates through a webhook layer into a permissioned Hyperledger Fabric ledger deployed on Azure, with a chaincode-triggered payment release once each checkpoint is confirmed on-chain.',
+    tags: ['Hyperledger Fabric', 'ESP32 / IoT', 'Azure', 'Webhooks'],
+    links: [
+      { label: 'Live app', url: 'https://onchainroamers.tech' },
+    ],
+  },
+  {
+    index: '03',
+    name: 'Base Deployer',
+    context: 'Side project · Base',
+    media: {
+      images: [
+        '/base1.png',
+        '/base2.png',
+        '/base3.png',
+        '/base4.png',
+        '/base5.png',
+        '/base6.png',
+        '/base7.png',
+      ],
+    },
+    poster: '/base1.png',
+    tagline: 'Deploy a smart contract to Base in one tap.',
+    desc: 'Deploy a smart contract to Base in a single tap, then track its wallet health from the same dashboard — built to strip friction out of shipping on-chain.',
+    highlight: '50+ real users deploy live contracts on Base — pick a template, sign once, and an automated pipeline verifies the bytecode on-chain, indexes the contract into a wallet health dashboard, and turns it into a shareable on-chain resume entry.',
+    tags: ['Base (L2)', 'Solidity'],
+    links: [
+      { label: 'Live app', url: 'https://base-one-tap-contract-deployer.vercel.app' },
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/base-one-tap-contract-deployer' },
+    ],
+  },
+  {
+    index: '04',
+    name: 'GhostNet',
+    context: '2nd place · Nansen CLI',
+    media: {
+      images: ['/ghostnetai.jpeg', '/ghostnetai1.jpeg', '/ghostnetai2.jpeg'],
+    },
+    poster: '/ghostnetai.jpeg',
+    tagline: 'Get pinged the moment coordinated wallets move money.',
+    desc: 'A cross-market smart-money coordination detector — traces wallet clusters moving in sync across Hyperliquid perps, then pushes real-time alerts to Telegram.',
+    highlight: 'BFS traversal across wallet clusters flags synchronized moves across Hyperliquid perps, cross-referenced against Nansen smart-money labels, with alerts pushed to Telegram in real time.',
+    tags: ['Hyperliquid API', 'Nansen labels', 'Telegram bot'],
+    links: [
+      { label: 'Live app', url: 'https://ghostnetai.xyz' },
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/HackoBot' },
+    ],
+  },
+  {
+    index: '05',
+    name: 'ChainGuard',
+    context: 'Cognizant Technoverse',
+    media: {
+      images: [
+        '/chainguard.png',
+        '/chainguard1.png',
+        '/chainguard2.png',
+        '/chainguard3.png',
+      ],
+    },
+    poster: '/chainguard.png',
+    tagline: 'Blocks UPI fraud before the money settles.',
+    desc: 'A pre-settlement UPI fraud risk scorer. An Investigator agent and an Analyst agent run every transaction through five weighted rules before it settles, not after.',
+    highlight: 'A Mastra-orchestrated two-agent pipeline scores every incoming UPI transaction before settlement — an Investigator agent flags velocity and spike anomalies against transaction history, then an Analyst agent (Groq, Llama-3.3-70B) reasons over those scores to return a real-time fraud verdict.',
+    tags: ['Mastra multi-agent', 'TypeScript', 'Groq / Llama 3.3'],
+    links: [
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/ChainGuard' },
+    ],
+  },
+  {
+    index: '06',
+    name: 'MonadXP',
+    context: 'Monad testnet',
+    media: {
+      images: ['/MonadXP1.png', '/MonadXP2.png', '/MonadXP3.png', '/MonadXP4.png'],
+    },
+    poster: '/MonadXP1.png',
+    tagline: 'A single hub for discovering everything live on Monad testnet.',
+    desc: 'A dashboard that tracks dApps deployed across Monad testnet — organized by DeFi, NFTs, and Games, with a dedicated Archive section for projects that have gone dark. Built with a teammate (Manisai); I owned the interactive discovery layer.',
+    highlight: 'Built the 3D discovery visualizer for browsing apps by interest, the tipping tool, list view + favorites system, and sound design — the entire community module was mine end to end.',
+    tags: ['React / TypeScript', 'Vite', '3D visualizer'],
+    links: [
+      { label: 'Live app', url: 'https://monad-xp.vercel.app' },
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/MonadXP' },
+    ],
+  },
+]
+
+export const FEATURED_COUNT = 3
+export const featuredProjects = projects.slice(0, FEATURED_COUNT)
+export const moreProjects = projects.slice(FEATURED_COUNT)

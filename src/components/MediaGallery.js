@@ -1,13 +1,19 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 export default function MediaGallery({ images }) {
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
   const [hovering, setHovering] = useState(false)
+  const [coarse, setCoarse] = useState(false)
+  const dragRef = useRef(null)
+  const swipedRef = useRef(false)
 
+  useEffect(() => {
+    setCoarse(window.matchMedia?.('(pointer: coarse)').matches ?? false)
+  }, [])
   useEffect(() => {
     window.dispatchEvent(new Event('tilt:reset'))
   }, [open])
@@ -47,6 +53,36 @@ export default function MediaGallery({ images }) {
     setIndex(i => (i + 1) % images.length)
   }
 
+  function startSwipe(e) {
+    dragRef.current = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 }
+  }
+
+  function moveSwipe(e) {
+    const d = dragRef.current
+    if (!d) return
+    d.dx = e.clientX - d.x
+    d.dy = e.clientY - d.y
+  }
+
+  function endSwipe() {
+    const d = dragRef.current
+    dragRef.current = null
+    if (!d) return
+    if (Math.abs(d.dx) > 40 && Math.abs(d.dx) > Math.abs(d.dy)) {
+      swipedRef.current = true
+      if (d.dx < 0) next()
+      else prev()
+      window.setTimeout(() => {
+        swipedRef.current = false
+      }, 0)
+    }
+  }
+
+  function handleFrameClick() {
+    if (swipedRef.current) return
+    openModal()
+  }
+
   return (
     <>
       <div
@@ -56,15 +92,20 @@ export default function MediaGallery({ images }) {
       >
         <div
           className="carousel-frame"
-          onClick={() => openModal()}
+          onClick={handleFrameClick}
           role="button"
           tabIndex={0}
           onKeyDown={e => {
             if (e.key === 'Enter' || e.key === ' ') openModal()
           }}
+          onPointerDown={startSwipe}
+          onPointerMove={moveSwipe}
+          onPointerUp={endSwipe}
+          onPointerCancel={endSwipe}
           aria-label="Open screenshots"
         >
           <img key={index} src={images[index]} alt={`Screenshot ${index + 1}`} loading="lazy" />
+          <span className="carousel-hint">{coarse ? 'click to enlarge' : 'hover or click to enlarge'}</span>
         </div>
         <div className="carousel-dots">
           {images.map((src, i) => (
@@ -82,7 +123,14 @@ export default function MediaGallery({ images }) {
       {open &&
         createPortal(
           <div className="arc-modal" onClick={() => setOpen(false)}>
-            <div className="arc-modal-gallery" onClick={e => e.stopPropagation()}>
+            <div
+              className="arc-modal-gallery"
+              onClick={e => e.stopPropagation()}
+              onPointerDown={startSwipe}
+              onPointerMove={moveSwipe}
+              onPointerUp={endSwipe}
+              onPointerCancel={endSwipe}
+            >
               <button className="arc-modal-close" onClick={() => setOpen(false)} aria-label="Close">
                 Close &times;
               </button>
