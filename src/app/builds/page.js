@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import BuildList from '@/components/BuildList'
 import SpecularButton from '@/components/SpecularButton'
 import { useTheme } from '@/components/ThemeProvider'
@@ -9,6 +10,10 @@ import { projects } from '@/data/projects'
 export default function BuildsPage() {
   const { theme } = useTheme()
   const router = useRouter()
+
+  useEffect(() => {
+    router.prefetch('/')
+  }, [router])
 
   return (
     <div className="wrap builds-content">

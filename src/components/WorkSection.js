@@ -1,6 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import ShinyText from '@/components/ShinyText'
 import ProjectCard from '@/components/ProjectCard'
 import BuildList from '@/components/BuildList'
@@ -11,6 +12,10 @@ import { featuredProjects, moreProjects } from '@/data/projects'
 export default function WorkSection() {
   const { theme } = useTheme()
   const router = useRouter()
+
+  useEffect(() => {
+    router.prefetch('/builds')
+  }, [router])
 
   return (
     <div className="wrap" id="work">

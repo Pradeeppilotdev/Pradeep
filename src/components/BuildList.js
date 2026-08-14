@@ -130,17 +130,15 @@ function BuildMedia({ images }) {
 
 export default function BuildList({ items }) {
   const itemsRef = useRef([])
+  const [expandedIndex, setExpandedIndex] = useState(null)
 
   const toggleAccordion = useCallback(index => {
-    const item = itemsRef.current[index]
-    if (!item) return
-    const body = item.querySelector('.work-body')
-    const inner = item.querySelector('.work-body-inner')
-    const btn = item.querySelector('.work-head')
-    const isOpen = item.classList.contains('expanded')
+    setExpandedIndex(prev => (prev === index ? null : index))
+  }, [])
 
+  useEffect(() => {
     itemsRef.current.forEach((otherItem, i) => {
-      if (i !== index && otherItem?.classList.contains('expanded')) {
+      if (i !== expandedIndex && otherItem?.classList.contains('expanded')) {
         otherItem.classList.remove('expanded')
         otherItem.querySelector('.work-head').setAttribute('aria-expanded', 'false')
         const b = otherItem.querySelector('.work-body')
@@ -148,22 +146,22 @@ export default function BuildList({ items }) {
       }
     })
 
-    item.classList.toggle('expanded', !isOpen)
-    btn.setAttribute('aria-expanded', String(!isOpen))
-
-    if (!isOpen) {
-      gsap.set(body, { height: 'auto' })
-      const h = body.offsetHeight
-      gsap.fromTo(body, { height: 0 }, { height: h, duration: 0.5, ease: 'power3.inOut' })
-      gsap.fromTo(
-        inner.querySelectorAll('.work-ag-morph, .work-tagline, .work-desc, .work-highlight, .work-tags, .work-links'),
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.35, stagger: 0.06, ease: 'power2.out', delay: 0.2 }
-      )
-    } else {
-      gsap.to(body, { height: 0, duration: 0.35, ease: 'power3.inOut' })
-    }
-  }, [])
+    if (expandedIndex == null) return
+    const item = itemsRef.current[expandedIndex]
+    if (!item) return
+    item.classList.add('expanded')
+    item.querySelector('.work-head').setAttribute('aria-expanded', 'true')
+    const body = item.querySelector('.work-body')
+    const inner = item.querySelector('.work-body-inner')
+    gsap.set(body, { height: 'auto' })
+    const h = body.offsetHeight
+    gsap.fromTo(body, { height: 0 }, { height: h, duration: 0.5, ease: 'power3.inOut' })
+    gsap.fromTo(
+      inner.querySelectorAll('.work-ag-morph, .work-tagline, .work-desc, .work-highlight, .work-tags, .work-links'),
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.35, stagger: 0.06, ease: 'power2.out', delay: 0.2 }
+    )
+  }, [expandedIndex])
 
   return (
     <div className="work-list">
@@ -171,7 +169,7 @@ export default function BuildList({ items }) {
         <div className="work-item" key={p.index} ref={el => itemsRef.current[i] = el}>
           <button
             className="work-head"
-            aria-expanded="false"
+            aria-expanded={expandedIndex === i}
             onClick={() => toggleAccordion(i)}
           >
             <span className="work-index">{p.index}</span>
@@ -202,7 +200,7 @@ export default function BuildList({ items }) {
                 )}
                 <ProjectLinks links={p.links} />
               </div>
-              {buildImages(p).length > 0 && (
+              {expandedIndex === i && buildImages(p).length > 0 && (
                 <BuildMedia images={buildImages(p)} />
               )}
             </div>

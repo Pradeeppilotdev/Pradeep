@@ -37,7 +37,9 @@ export default function CelestialBackground() {
     const random = (a, b) => a + Math.random() * (b - a)
 
     const build = () => {
-      const count = Math.max(90, Math.min(260, Math.floor((width * height) / 6000)))
+      const coarse = window.matchMedia?.('(pointer: coarse)').matches
+      const scale = coarse ? 0.45 : 1
+      const count = Math.max(coarse ? 40 : 90, Math.min(coarse ? 120 : 260, Math.floor((width * height) / 6000) * scale))
       stars = []
       let gi = 0
       for (let i = 0; i < count; i++) {
@@ -243,7 +245,8 @@ export default function CelestialBackground() {
       width = rect.width
       height = rect.height
       if (width <= 0 || height <= 0) return
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+      const coarse = window.matchMedia?.('(pointer: coarse)').matches
+      dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1 : 1.5)
       canvas.width = Math.max(1, Math.floor(width * dpr))
       canvas.height = Math.max(1, Math.floor(height * dpr))
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
