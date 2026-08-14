@@ -61,7 +61,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{
-          __html: `(function(){try{const w=console.warn;console.warn=function(){if(arguments[0]&&typeof arguments[0]==='string'&&arguments[0].includes('THREE.Clock'))return;w.apply(console,arguments)}}catch(e){}})();try{const t=localStorage.getItem('theme');const th=t||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');if(th==='dark')document.documentElement.classList.add('dark')}catch(e){}
+          __html: `(function(){try{const w=console.warn;console.warn=function(){if(arguments[0]&&typeof arguments[0]==='string'&&arguments[0].includes('THREE.Clock'))return;w.apply(console,arguments)}}catch(e){}})();try{const t=localStorage.getItem('theme');const th=t||'dark';if(th==='dark')document.documentElement.classList.add('dark')}catch(e){}
           `,
         }} />
       </head>
