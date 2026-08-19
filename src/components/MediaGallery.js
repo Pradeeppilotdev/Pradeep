@@ -134,9 +134,13 @@ export default function MediaGallery({ images }) {
               <button className="arc-modal-close" onClick={() => setOpen(false)} aria-label="Close">
                 Close &times;
               </button>
-              <button className="arc-nav prev" onClick={prev} aria-label="Previous">&larr;</button>
+              <button className="arc-nav prev" onClick={prev} aria-label="Previous">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+              </button>
               <img className="arc-gallery-img" src={images[index]} alt={`Screenshot ${index + 1}`} />
-              <button className="arc-nav next" onClick={next} aria-label="Next">&rarr;</button>
+              <button className="arc-nav next" onClick={next} aria-label="Next">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+              </button>
               <span className="arc-count">{index + 1} / {images.length}</span>
             </div>
           </div>,

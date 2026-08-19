@@ -49,7 +49,7 @@ void main() {
   vec2 L = vec2(cos(uAngle), sin(uAngle));
 
   // Dark base stroke hugging the edge for a sense of thickness
-  float base = (1.0 - smoothstep(0.0, uBaseWidth, abs(d))) * 0.45;
+  float base = (1.0 - smoothstep(0.0, uBaseWidth, abs(d))) * 0.3;
 
   // Symmetric specular: the edges facing toward/away from the light both
   // catch a streak. The angular window (size + fade) is measured with an
@@ -213,7 +213,7 @@ const SpecularButton = ({
       program.uniforms.uRadius.value = Math.min(p.radius, Math.min(sizeRef.w, sizeRef.h) / 2) * dpr
       program.uniforms.uLineColor.value = [lineC.r, lineC.g, lineC.b]
       program.uniforms.uBaseColor.value = [baseC.r, baseC.g, baseC.b]
-      program.uniforms.uIntensity.value = p.intensity * bright
+      program.uniforms.uIntensity.value = Math.min(p.intensity * bright, 0.8)
       program.uniforms.uShineSize.value = (p.shineSize * Math.PI) / 180
       program.uniforms.uShineFade.value = (p.shineFade * Math.PI) / 180
       program.uniforms.uThickness.value = p.thickness * dpr

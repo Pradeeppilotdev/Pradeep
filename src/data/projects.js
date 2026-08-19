@@ -116,8 +116,42 @@ export const projects = [
       { label: 'Source', url: 'https://github.com/Pradeeppilotdev/MonadXP' },
     ],
   },
+  {
+    index: '07',
+    name: 'JohnWRizzKid',
+    context: 'Monad testnet',
+    media: {
+      images: ['/johnwrizz0.png', '/johnwrizz1.png', '/johnwrizz2.jpeg', '/johnwrizz3.jpeg'],
+    },
+    poster: '/johnwrizz0.png',
+    tagline: 'Every frame flip is a real on-chain transaction, not just a UI state change.',
+    desc: 'An interactive 162-frame viewer where each frame advance triggers a gasless on-chain transaction — user deposits MON, then batch-views or steps through frames one at a time, with withdrawal support built in. Wired into Monad Games ID for cross-app identity and leaderboards.',
+    highlight: 'Privy handles the embedded wallet and account abstraction layer (sponsoring gas via ERC-4337), integrated with Monad Games ID, while a Solidity contract deducts 0.001 MON per frame viewed on Monad testnet.',
+    tags: ['Next.js', 'Privy AA', 'Solidity + OpenZeppelin'],
+    links: [
+      { label: 'Live app', url: 'https://johnwrizzkid.vercel.app' },
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/johnwrizzkid' },
+    ],
+  },
+  {
+    index: '08',
+    name: 'GroundTruth',
+    context: 'Google ADK',
+    media: {
+      images: ['/groundtruth1.png', '/groundtruth2.png', '/groundtruth3.png', '/groundtruth4.png', '/groundtruth5.png'],
+    },
+    poster: '/groundtruth1.png',
+    tagline: 'Feasibility reports grounded in live market data, not assumptions.',
+    desc: 'A Google ADK multi-tool agent takes a user&apos;s startup idea, target location, and funding range, then fetches real-time cost and existing-business data for that location. Instead of a single prompt-response, this is a multi-turn agent that gathers structured inputs, pulls live market data, checks back with the user at key decision points (human-in-the-loop) rather than assuming, and compiles everything into a final feasibility report.',
+    highlight: 'Multi-tool orchestration in Google ADK: gathers structured inputs, fetches real-time cost and existing-business data, holds for human-in-the-loop confirmation before finalizing assumptions, and outputs a setup-cost estimate against the user&apos;s stated requirements.',
+    tags: ['Google ADK', 'Python', 'Human-in-the-loop'],
+    links: [
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/GroundTruth' },
+    ],
+  },
 ]
 
 export const FEATURED_COUNT = 3
+export const MORE_COUNT = 6
 export const featuredProjects = projects.slice(0, FEATURED_COUNT)
-export const moreProjects = projects.slice(FEATURED_COUNT)
+export const moreProjects = projects.slice(FEATURED_COUNT, MORE_COUNT)

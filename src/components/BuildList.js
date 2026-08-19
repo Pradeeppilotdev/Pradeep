@@ -116,9 +116,13 @@ function BuildMedia({ images }) {
               <button className="arc-modal-close" onClick={() => setOpen(false)} aria-label="Close">
                 Close &times;
               </button>
-              <button className="arc-nav prev" onClick={() => setIndex(i => (i - 1 + images.length) % images.length)} aria-label="Previous">&larr;</button>
+              <button className="arc-nav prev" onClick={() => setIndex(i => (i - 1 + images.length) % images.length)} aria-label="Previous">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+              </button>
               <img className="arc-gallery-img" src={images[index].image} alt="" />
-              <button className="arc-nav next" onClick={() => setIndex(i => (i + 1) % images.length)} aria-label="Next">&rarr;</button>
+              <button className="arc-nav next" onClick={() => setIndex(i => (i + 1) % images.length)} aria-label="Next">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+              </button>
               <span className="arc-count">{index + 1} / {images.length}</span>
             </div>
           </div>,
