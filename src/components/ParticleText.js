@@ -200,7 +200,7 @@ const ParticleText = ({
         gathering = false
       }
 
-      if (visible) {
+      if (visible && !reducedMotion) {
         animationFrame = window.requestAnimationFrame(render)
       }
     }
@@ -383,6 +383,8 @@ const ParticleText = ({
     const intersectionObserver = new IntersectionObserver(handleVisibility, { threshold: 0 })
 
     reduceMotionQuery?.addEventListener('change', handleReduceMotionChange)
+    canvas.addEventListener('pointerdown', handlePointerMove)
+    canvas.addEventListener('pointercancel', handlePointerLeave)
     canvas.addEventListener('pointerenter', handlePointerEnter)
     canvas.addEventListener('pointermove', handlePointerMove)
     canvas.addEventListener('pointerleave', handlePointerLeave)
@@ -398,6 +400,8 @@ const ParticleText = ({
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
       reduceMotionQuery?.removeEventListener('change', handleReduceMotionChange)
+      canvas.removeEventListener('pointerdown', handlePointerMove)
+      canvas.removeEventListener('pointercancel', handlePointerLeave)
       canvas.removeEventListener('pointerenter', handlePointerEnter)
       canvas.removeEventListener('pointermove', handlePointerMove)
       canvas.removeEventListener('pointerleave', handlePointerLeave)

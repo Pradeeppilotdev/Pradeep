@@ -12,8 +12,8 @@ const springValues = {
 export default function TiltCard({
   children,
   className = '',
-  rotateAmplitude = 6,
-  scaleOnHover = 1.02,
+  rotateAmplitude = 3,
+  scaleOnHover = 1.006,
   style
 }) {
   const ref = useRef(null)
@@ -24,7 +24,7 @@ export default function TiltCard({
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      setIsTouch(window.matchMedia('(hover: none)').matches)
+      setIsTouch(window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches)
     }
   }, [])
 
@@ -42,6 +42,8 @@ export default function TiltCard({
   function handleMouse(e) {
     if (!ref.current) return
     const rect = ref.current.getBoundingClientRect()
+    ref.current.style.setProperty('--mx', (e.clientX-rect.left)+'px')
+    ref.current.style.setProperty('--my', (e.clientY-rect.top)+'px')
     const offsetX = e.clientX - rect.left - rect.width / 2
     const offsetY = e.clientY - rect.top - rect.height / 2
     rotateX.set((offsetY / (rect.height / 2)) * -rotateAmplitude)

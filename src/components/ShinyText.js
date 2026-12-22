@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useCallback, useEffect, useRef } from 'react'
-import { motion, useMotionValue, useAnimationFrame, useTransform, useInView } from 'framer-motion'
+import { motion, useReducedMotion, useMotionValue, useAnimationFrame, useTransform, useInView } from 'framer-motion'
 
 const ShinyText = ({
   text,
@@ -17,6 +17,7 @@ const ShinyText = ({
   delay = 0
 }) => {
   const [isPaused, setIsPaused] = useState(false)
+  const reduced = useReducedMotion()
   const progress = useMotionValue(0)
   const elapsedRef = useRef(0)
   const lastTimeRef = useRef(null)
@@ -28,7 +29,7 @@ const ShinyText = ({
   const delayDuration = delay * 1000
 
   useAnimationFrame(time => {
-    if (disabled || isPaused || !inView) {
+    if (reduced || disabled || isPaused || !inView) {
       lastTimeRef.current = null
       return
     }

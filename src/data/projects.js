@@ -1,6 +1,10 @@
 export const projects = [
   {
     name: 'Breakpoint',
+    slug: 'breakpoint',
+    categories: ["AI"],
+    challenge: "How can someone check whether a ranking survives a change in assumptions?",
+    decision: "Separate evidence retrieval from arithmetic. The interface can explore different weights without asking a model to invent new numbers.",
     walkthrough: '/breakpoint.mp4',
     context: 'AI · OpenUI hackathon',
     tagline: 'How far can you change an assumption before the answer flips?',
@@ -8,12 +12,15 @@ export const projects = [
     highlight: 'OpenUI builds the controls. Code computes the numbers, so changing a weight never requires another model call.',
     tags: ['OpenUI', 'Data analysis', 'AI'],
     links: [
-      { label: '64s walkthrough', url: 'https://github.com/Pradeeppilotdev/stats-workspace/blob/main/docs/demo.mp4' },
       { label: 'Source', url: 'https://github.com/Pradeeppilotdev/stats-workspace' },
     ],
   },
   {
     name: 'Scale Audit',
+    slug: 'scale-audit',
+    categories: ["DevTools"],
+    challenge: "How can reviewers catch code that slows down as a dataset grows?",
+    decision: "Inspect source code at review time. A finding points to a line to investigate, while production capacity still requires measurement.",
     command: 'npx @pradeeppilot/scale-audit .',
     context: 'Developer tools · npm',
     tagline: 'Catch the query that turns one request into a hundred.',
@@ -27,6 +34,10 @@ export const projects = [
   },
   {
     name: 'ArcZK',
+    slug: 'arczk',
+    categories: ["Web3"],
+    challenge: "Who decides when escrowed funds can move?",
+    decision: "Generate the proof in the browser and check it in a contract. Settlement depends on the condition encoded in the circuit.",
     context: 'Live · Arc testnet',
     isLive: true,
     media: { poster: '/arczk-preview.png', video: '/arczkscreenrecord.mp4' },
@@ -42,6 +53,10 @@ export const projects = [
   },
   {
     name: 'Countersign',
+    slug: 'countersign',
+    categories: ["AI", "Web3"],
+    challenge: "What if a worker crashes after sending payment but before recording success?",
+    decision: "Keep the payment decision in the vault. A retry must pass the same service-week check as the original request.",
     context: 'AI agents · NEAR testnet',
     tagline: 'An agent can retry a failed job without paying the same bill twice.',
     desc: 'An AI agent requests payment. A Rust contract checks the supplier signature, payee and spending limit before releasing funds.',
@@ -54,6 +69,10 @@ export const projects = [
   },
   {
     name: 'OnChain Roamers',
+    slug: 'onchain-roamers',
+    categories: ["IoT", "Web3"],
+    challenge: "How can a physical checkpoint trigger a digital payment?",
+    decision: "Separate device reporting from settlement. Signed events cross a webhook boundary before the ledger evaluates them.",
     context: 'Side project · IoT + Hyperledger',
     media: {
       images: [
@@ -74,6 +93,10 @@ export const projects = [
   },
   {
     name: 'Base Deployer',
+    slug: 'base-deployer',
+    categories: ["DevTools", "Web3"],
+    challenge: "How can a first-time deployer verify what went live?",
+    decision: "Pair templates with post-deployment checks so the same interface can show the resulting contract and its history.",
     context: 'Side project · Base',
     media: {
       images: [
@@ -98,6 +121,10 @@ export const projects = [
   },
   {
     name: 'GhostNet',
+    slug: 'ghostnet',
+    categories: ["Web3"],
+    challenge: "Which wallet movements are worth a trader’s attention?",
+    decision: "Look for timing across related wallets before sending an alert. Coordinated activity is a signal for investigation.",
     context: '2nd place · Nansen CLI',
     media: {
       images: ['/ghostnetai.jpeg', '/ghostnetai1.jpeg', '/ghostnetai2.jpeg'],
@@ -114,6 +141,10 @@ export const projects = [
   },
   {
     name: 'ChainGuard',
+    slug: 'chainguard',
+    categories: ["AI"],
+    challenge: "How can an unusual payment be reviewed before settlement?",
+    decision: "Separate anomaly scoring from interpretation so the analyst receives structured signals about the transaction.",
     context: 'Cognizant Technoverse',
     media: {
       images: [
@@ -134,6 +165,10 @@ export const projects = [
   },
   {
     name: 'MonadXP',
+    slug: 'monadxp',
+    categories: ["Web3"],
+    challenge: "How can visitors find relevant apps in a changing ecosystem?",
+    decision: "Offer a spatial view for exploration and a list for direct lookup. Favorites give returning users a shortcut.",
     context: 'Monad testnet',
     media: {
       images: ['/MonadXP1.png', '/MonadXP2.png', '/MonadXP3.png', '/MonadXP4.png'],
@@ -150,6 +185,10 @@ export const projects = [
   },
   {
     name: 'JohnWRizzKid',
+    slug: 'johnwrizzkid',
+    categories: ["Games", "Web3"],
+    challenge: "How do you keep a frame viewer usable when every frame advances on-chain?",
+    decision: "Use sponsored transactions and batch viewing to reduce repeated wallet interactions.",
     context: 'Monad testnet',
     media: {
       images: ['/johnwrizz0.png', '/johnwrizz1.png', '/johnwrizz2.jpeg', '/johnwrizz3.jpeg'],
@@ -166,14 +205,18 @@ export const projects = [
   },
   {
     name: 'GroundTruth',
+    slug: 'groundtruth',
+    categories: ["AI"],
+    challenge: "How can a feasibility estimate reflect local costs and user preferences?",
+    decision: "Pause for confirmation before finalizing the assumptions. The user can correct inputs while the estimate is still being assembled.",
     context: 'Google ADK',
     media: {
       images: ['/groundtruth1.png', '/groundtruth2.png', '/groundtruth3.png', '/groundtruth4.png', '/groundtruth5.png'],
     },
     poster: '/groundtruth1.png',
     tagline: 'Feasibility reports grounded in live market data, not assumptions.',
-    desc: 'A Google ADK multi-tool agent takes a user&apos;s startup idea, target location, and funding range, then fetches real-time cost and existing-business data for that location. Instead of a single prompt-response, this is a multi-turn agent that gathers structured inputs, pulls live market data, checks back with the user at key decision points (human-in-the-loop) rather than assuming, and compiles everything into a final feasibility report.',
-    highlight: 'Multi-tool orchestration in Google ADK: gathers structured inputs, fetches real-time cost and existing-business data, holds for human-in-the-loop confirmation before finalizing assumptions, and outputs a setup-cost estimate against the user&apos;s stated requirements.',
+    desc: 'A Google ADK multi-tool agent takes a user’s startup idea, target location, and funding range, then fetches real-time cost and existing-business data for that location. Instead of a single prompt-response, this is a multi-turn agent that gathers structured inputs, pulls live market data, checks back with the user at key decision points (human-in-the-loop) rather than assuming, and compiles everything into a final feasibility report.',
+    highlight: 'Multi-tool orchestration in Google ADK: gathers structured inputs, fetches real-time cost and existing-business data, holds for human-in-the-loop confirmation before finalizing assumptions, and outputs a setup-cost estimate against the user’s stated requirements.',
     tags: ['Google ADK', 'Python', 'Human-in-the-loop'],
     links: [
       { label: 'Source', url: 'https://github.com/Pradeeppilotdev/GroundTruth' },

@@ -1,8 +1,7 @@
 'use client'
 
 import TiltCard from '@/components/TiltCard'
-import ArcZKDemo from '@/components/ArcZKDemo'
-import MediaGallery from '@/components/MediaGallery'
+import Preview from './Preview'
 
 function ProjectLogo({ name }) {
   if (name === 'ArcZK') {
@@ -24,7 +23,7 @@ function ProjectLinks({ links }) {
     return (
       <div className="work-links">
         {links.map(link => (
-          <a key={link.label} href={link.url} target="_blank" rel="noopener">{link.label}</a>
+          <a key={link.label} href={link.url} target={link.url.startsWith("/") ? "_self" : "_blank"} rel="noopener">{link.label}</a>
         ))}
       </div>
     )
@@ -42,24 +41,18 @@ export default function ProjectCard({ p }) {
           {p.context}
         </span>
       </div>
-      {p.walkthrough && <video className="project-preview" src={p.walkthrough} controls playsInline preload="metadata" aria-label="Breakpoint walkthrough" />}
-      {p.command && <div className="project-preview command-preview">
-        <span>TERMINAL</span>
-        <code>$ {p.command}</code>
-      </div>}
-      {p.media?.video && <ArcZKDemo />}
-      {p.media?.images && <MediaGallery images={p.media.images} />}
+      <Preview p={p} />
       <h3 className="feat-name">
         {p.name}
         <ProjectLogo name={p.name} />
       </h3>
       <p className="work-tagline">{p.tagline}</p>
       <p className="work-desc">{p.desc}</p>
-      {p.highlight && <div className="work-highlight">{p.highlight}</div>}
+      <details><summary>Technical details</summary><p className="work-highlight">{p.highlight}</p></details>
       <div className="work-tags">
         {p.tags.map(tag => <span key={tag}>{tag}</span>)}
       </div>
-      <ProjectLinks links={p.links} />
+      <ProjectLinks links={[{label:"Case study →",url:"/builds/"+p.slug}, ...p.links]} />
     </TiltCard>
   )
 }

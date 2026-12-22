@@ -30,7 +30,7 @@ function ProjectLinks({ links }) {
     return (
       <div className="work-links">
         {links.map(link => (
-          <a key={link.label} href={link.url} target="_blank" rel="noopener">{link.label}</a>
+          <a key={link.label} href={link.url} target={link.url.startsWith("/") ? "_self" : "_blank"} rel="noopener">{link.label}</a>
         ))}
       </div>
     )
@@ -141,12 +141,13 @@ export default function BuildList({ items }) {
   }, [])
 
   useEffect(() => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     itemsRef.current.forEach((otherItem, i) => {
       if (i !== expandedIndex && otherItem?.classList.contains('expanded')) {
         otherItem.classList.remove('expanded')
         otherItem.querySelector('.work-head').setAttribute('aria-expanded', 'false')
         const b = otherItem.querySelector('.work-body')
-        gsap.to(b, { height: 0, overwrite: true, duration: 0.4, ease: 'power3.inOut' })
+        gsap.to(b, { height: 0, overwrite: true, duration: reduced ? 0 : 0.24, ease: 'power3.inOut' })
       }
     })
 
@@ -159,11 +160,12 @@ export default function BuildList({ items }) {
     const inner = item.querySelector('.work-body-inner')
     gsap.set(body, { height: 'auto' })
     const h = body.offsetHeight
-    gsap.fromTo(body, { height: 0 }, { height: h, onComplete: () => gsap.set(body, { height: 'auto' }), overwrite: true, duration: 0.5, ease: 'power3.inOut' })
+    gsap.fromTo(body, { height: 0 }, { height: h, onComplete: () => gsap.set(body, { height: 'auto' }), overwrite: true, duration: reduced ? 0 : 0.32, ease: 'power3.inOut' })
+    if (reduced) return
     gsap.fromTo(
       inner.querySelectorAll('.work-ag-morph, .work-tagline, .work-desc, .work-highlight, .work-tags, .work-links'),
       { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.35, stagger: 0.06, ease: 'power2.out', delay: 0.2 }
+      { opacity: 1, y: 0, duration: 0.35, stagger: 0.06, ease: 'power2.out', delay: 0.05 }
     )
   }, [expandedIndex])
 
@@ -202,7 +204,7 @@ export default function BuildList({ items }) {
                     {p.tags.map(tag => <span key={tag}>{tag}</span>)}
                   </div>
                 )}
-                <ProjectLinks links={p.links} />
+                <ProjectLinks links={[{label:"Case study →",url:"/builds/"+p.slug}, ...p.links]} />
               </div>
               {expandedIndex === i && buildImages(p).length > 0 && (
                 <BuildMedia images={buildImages(p)} />

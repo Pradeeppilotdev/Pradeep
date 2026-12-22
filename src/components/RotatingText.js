@@ -135,7 +135,7 @@ const RotatingText = forwardRef((props, ref) => {
   )
 
   useEffect(() => {
-    if (!auto) return
+    if (!auto || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const intervalId = setInterval(next, rotationInterval)
     return () => clearInterval(intervalId)
   }, [next, rotationInterval, auto])

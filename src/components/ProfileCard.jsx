@@ -233,7 +233,7 @@ const ProfileCardComponent = ({
   );
 
   useEffect(() => {
-    if (!enableTilt || !tiltEngine) return;
+    if (!enableTilt || !tiltEngine || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const shell = shellRef.current;
     if (!shell) return;

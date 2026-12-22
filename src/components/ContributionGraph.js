@@ -16,29 +16,6 @@ function hexToRgb(hex) {
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255]
 }
 
-function makeSeed() {
-  let s = 13579
-  return () => (s = (s * 16807) % 2147483647) / 2147483647
-}
-
-function buildFallback(countMap) {
-  const rng = makeSeed()
-  const date = new Date()
-  for (let i = 0; i < WEEKS * DAYS; i++) {
-    date.setDate(date.getDate() - 1)
-    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(
-      date.getDate()
-    ).padStart(2, '0')}`
-    if (countMap.has(key)) continue
-    const r = rng()
-    if (r < 0.62) countMap.set(key, 0)
-    else if (r < 0.8) countMap.set(key, rng() < 0.5 ? 1 : 2)
-    else if (r < 0.92) countMap.set(key, 3)
-    else countMap.set(key, 4)
-  }
-  return countMap
-}
-
 export default function ContributionGraph() {
   const { theme } = useTheme()
   const ref = useRef(null)
@@ -92,22 +69,23 @@ export default function ContributionGraph() {
         const data = await res.json()
         if (Array.isArray(data.contributions)) {
           data.contributions.forEach(c => {
-            countMap.set(c.date, typeof c.count === 'number' ? Math.min(c.count, 4) : c.level || 0)
+            countMap.set(c.date, typeof c.count === 'number' ? c.count : 0)
           })
         }
       } catch {
-        // offline / rate-limited -> seeded fallback below
+        // Keep the profile link available offline.
       }
       if (cancelled) return
-      render(buildFallback(countMap))
+      if (countMap.size) render(countMap)
     })()
 
+    let io
     if (el) {
       const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
       if (reduceMotion) {
         el.classList.add('is-in')
       } else {
-        const io = new IntersectionObserver(
+        io = new IntersectionObserver(
           entries => {
             entries.forEach(en => {
               if (en.isIntersecting) {
@@ -123,11 +101,12 @@ export default function ContributionGraph() {
     }
 
     return () => {
+      io?.disconnect()
       cancelled = true
     }
   }, [r, g, b])
 
-  if (!weeks) return <div className="cg" ref={ref} aria-hidden="true" />
+  if (!weeks) return <div className="cg" ref={ref} ><a href="https://github.com/Pradeeppilotdev">View activity on GitHub ↗</a></div>
 
   function showTip(cell, e) {
     setTip({ x: e.clientX, y: e.clientY, date: cell.date, count: cell.count })
@@ -139,16 +118,18 @@ export default function ContributionGraph() {
   return (
     <div className="cg" ref={ref}>
       <div className="cg-head">
-        <span className="cg-total">{total.toLocaleString()} commits<span className="cg-src">via GitHub</span></span>
+        <span className="cg-total">{total.toLocaleString()} contributions<span className="cg-src">over 53 weeks</span></span>
       </div>
-      <div className="cg-grid">
+      <a href="https://github.com/Pradeeppilotdev">GitHub ↗</a>
+      <div className="cg-grid" ref={node=>{if(node && !node.dataset.ready){node.scrollLeft=node.scrollWidth;node.dataset.ready='1'}}}>
         {weeks.map((col, wi) => (
           <div className="cg-col" key={wi} style={{ transitionDelay: `${Math.min(wi * 0.018, 0.9)}s` }}>
             {col.map((cell, di) => (
               <div
                 className="cg-cell"
                 key={di}
-                style={{ background: cell.bg }}
+                style={{ background: cell.bg, '--delay': (wi*8+di*24)+'ms' }}
+                onPointerDown={e=>showTip(cell,e)}
                 onMouseEnter={e => showTip(cell, e)}
                 onMouseMove={e => showTip(cell, e)}
                 onMouseLeave={hideTip}
@@ -160,7 +141,7 @@ export default function ContributionGraph() {
 
       {tip &&
         (() => {
-          const label = tip.count === 0 ? 'No commits' : `${tip.count} commit${tip.count === 1 ? '' : 's'}`
+          const label = tip.count === 0 ? 'No contributions' : `${tip.count} contribution${tip.count === 1 ? '' : 's'}`
           return (
             <div
               className="cg-tip"
