@@ -1,6 +1,5 @@
 export const projects = [
   {
-    index: '01',
     name: 'ArcZK',
     context: 'Live · Arc testnet',
     isLive: true,
@@ -16,7 +15,6 @@ export const projects = [
     ],
   },
   {
-    index: '02',
     name: 'OnChain Roamers',
     context: 'Side project · IoT + Hyperledger',
     media: {
@@ -37,7 +35,6 @@ export const projects = [
     ],
   },
   {
-    index: '03',
     name: 'Base Deployer',
     context: 'Side project · Base',
     media: {
@@ -62,7 +59,42 @@ export const projects = [
     ],
   },
   {
-    index: '04',
+    name: 'Breakpoint',
+    context: 'AI · OpenUI hackathon',
+    tagline: 'How far can you change an assumption before the answer flips?',
+    desc: 'Ask a comparison question, inspect the evidence, then move a slider to change a cutoff or weight. The browser recalculates the result immediately.',
+    highlight: 'OpenUI builds the controls. Code computes the numbers, so changing a weight never requires another model call.',
+    tags: ['OpenUI', 'Data analysis', 'AI'],
+    links: [
+      { label: '64s walkthrough', url: 'https://github.com/Pradeeppilotdev/stats-workspace/blob/main/docs/demo.mp4' },
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/stats-workspace' },
+    ],
+  },
+  {
+    name: 'Scale Audit',
+    context: 'Developer tools · npm',
+    tagline: 'Catch the query that turns one request into a hundred.',
+    desc: 'A CLI and GitHub Action that scan Node.js and TypeScript code for performance risks before a pull request lands.',
+    highlight: 'Static checks flag N+1 queries, unbounded reads and missing timeouts without running the application.',
+    tags: ['Node.js', 'TypeScript', 'GitHub Actions', 'Static analysis'],
+    links: [
+      { label: 'npm package', url: 'https://www.npmjs.com/package/@pradeeppilot/scale-audit' },
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/Scale-audit' },
+    ],
+  },
+  {
+    name: 'Countersign',
+    context: 'AI agents · NEAR testnet',
+    tagline: 'An agent can retry a failed job without paying the same bill twice.',
+    desc: 'An AI agent requests payment. A Rust contract checks the supplier signature, payee and spending limit before releasing funds.',
+    highlight: 'The vault enforces one signed payment per service week, even if the worker crashes after payment and retries.',
+    tags: ['Rust', 'NEAR', 'MCP', 'AI agents'],
+    links: [
+      { label: 'Project page', url: 'https://pradeeppilotdev.github.io/countersign/' },
+      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/countersign' },
+    ],
+  },
+  {
     name: 'GhostNet',
     context: '2nd place · Nansen CLI',
     media: {
@@ -79,7 +111,6 @@ export const projects = [
     ],
   },
   {
-    index: '05',
     name: 'ChainGuard',
     context: 'Cognizant Technoverse',
     media: {
@@ -100,7 +131,6 @@ export const projects = [
     ],
   },
   {
-    index: '06',
     name: 'MonadXP',
     context: 'Monad testnet',
     media: {
@@ -117,7 +147,6 @@ export const projects = [
     ],
   },
   {
-    index: '07',
     name: 'JohnWRizzKid',
     context: 'Monad testnet',
     media: {
@@ -134,7 +163,6 @@ export const projects = [
     ],
   },
   {
-    index: '08',
     name: 'GroundTruth',
     context: 'Google ADK',
     media: {
@@ -149,7 +177,7 @@ export const projects = [
       { label: 'Source', url: 'https://github.com/Pradeeppilotdev/GroundTruth' },
     ],
   },
-]
+].map((project, i) => ({ ...project, index: String(i + 1).padStart(2, '0') }))
 
 export const FEATURED_COUNT = 3
 export const MORE_COUNT = 6

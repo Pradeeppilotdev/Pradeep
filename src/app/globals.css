@@ -920,3 +920,17 @@ html.dark .project-logo[src*="basedeployer"]{ filter:invert(0); }
 @media (max-width: 768px) {
   .lanyard-wrapper { min-height: 380px; }
 }
+
+.work-body-inner > .work-copy:only-child { grid-column: 1 / -1; max-width: 68ch; }
+.build-search {
+  display: block;
+  width: min(100%, 34rem);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  border: 1px solid var(--muted);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+}
+.build-search:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }

@@ -146,7 +146,7 @@ export default function BuildList({ items }) {
         otherItem.classList.remove('expanded')
         otherItem.querySelector('.work-head').setAttribute('aria-expanded', 'false')
         const b = otherItem.querySelector('.work-body')
-        gsap.to(b, { height: 0, duration: 0.4, ease: 'power3.inOut' })
+        gsap.to(b, { height: 0, overwrite: true, duration: 0.4, ease: 'power3.inOut' })
       }
     })
 
@@ -159,7 +159,7 @@ export default function BuildList({ items }) {
     const inner = item.querySelector('.work-body-inner')
     gsap.set(body, { height: 'auto' })
     const h = body.offsetHeight
-    gsap.fromTo(body, { height: 0 }, { height: h, duration: 0.5, ease: 'power3.inOut' })
+    gsap.fromTo(body, { height: 0 }, { height: h, onComplete: () => gsap.set(body, { height: 'auto' }), overwrite: true, duration: 0.5, ease: 'power3.inOut' })
     gsap.fromTo(
       inner.querySelectorAll('.work-ag-morph, .work-tagline, .work-desc, .work-highlight, .work-tags, .work-links'),
       { opacity: 0, y: 12 },
@@ -189,7 +189,7 @@ export default function BuildList({ items }) {
             </span>
             <span className="work-arrow">→</span>
           </button>
-          <div className="work-body">
+          <div className="work-body" inert={expandedIndex !== i}>
             <div className="work-body-inner">
               <div className="work-copy">
                 <p className="work-tagline">{p.tagline}</p>

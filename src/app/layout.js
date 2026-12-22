@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 const siteUrl = 'https://pradeeppilot.xyz'
 const title = 'Pradeep — Full-Stack & Web3 Developer'
 const description =
-  "Chandrapradeep R — final-year CS engineer building ZK-proof systems, on-chain agents, and Web3 infrastructure. I build systems that verify themselves."
+  "Chandrapradeep R — full-stack developer building AI agents, developer tools and Web3 infrastructure."
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

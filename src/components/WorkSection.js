@@ -7,7 +7,7 @@ import ProjectCard from '@/components/ProjectCard'
 import BuildList from '@/components/BuildList'
 import SpecularButton from '@/components/SpecularButton'
 import { useTheme } from '@/components/ThemeProvider'
-import { featuredProjects, moreProjects } from '@/data/projects'
+import { projects, featuredProjects, moreProjects } from '@/data/projects'
 
 export default function WorkSection() {
   const { theme } = useTheme()
@@ -25,7 +25,7 @@ export default function WorkSection() {
         {featuredProjects.map(p => <ProjectCard key={p.index} p={p} />)}
       </div>
 
-      <div className="section-label secondary"><ShinyText text="More builds" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></div>
+      <div className="section-label secondary"><ShinyText text="Recent builds" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></div>
       <BuildList items={moreProjects} />
       <SpecularButton
         className="view-all"
@@ -43,7 +43,7 @@ export default function WorkSection() {
         proximity={180}
         onClick={() => router.push('/builds')}
       >
-        View all builds
+        View all {projects.length} builds
       </SpecularButton>
     </div>
   )
