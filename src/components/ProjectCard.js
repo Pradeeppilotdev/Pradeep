@@ -42,6 +42,11 @@ export default function ProjectCard({ p }) {
           {p.context}
         </span>
       </div>
+      {p.walkthrough && <video className="project-preview" src={p.walkthrough} controls playsInline preload="metadata" aria-label="Breakpoint walkthrough" />}
+      {p.command && <div className="project-preview command-preview">
+        <span>TERMINAL</span>
+        <code>$ {p.command}</code>
+      </div>}
       {p.media?.video && <ArcZKDemo />}
       {p.media?.images && <MediaGallery images={p.media.images} />}
       <h3 className="feat-name">

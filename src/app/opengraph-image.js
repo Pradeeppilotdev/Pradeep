@@ -20,7 +20,7 @@ export default function OGImage() {
         }}
       >
         <div style={{ display: 'flex', fontSize: 26, color: '#5FCB7C', letterSpacing: 2 }}>
-          PRADEEP · WEB3 + AGENTIC AI
+          PRADEEP · FULL-STACK ENGINEER
         </div>
         <div
           style={{
@@ -33,11 +33,11 @@ export default function OGImage() {
             maxWidth: '900px',
           }}
         >
-          <div style={{ display: 'flex' }}>I build systems that</div>
-          <div style={{ display: 'flex', color: '#5FCB7C' }}>verify themselves.</div>
+          <div style={{ display: 'flex' }}>I build AI apps and</div>
+          <div style={{ display: 'flex', color: '#5FCB7C' }}>developer tools.</div>
         </div>
         <div style={{ display: 'flex', fontSize: 24, color: '#8C8C8C' }}>
-          ZK proofs · on-chain agents · Web3 infrastructure — pradeeppilot.xyz
+          AI · Web apps · Hardware · Web3 — pradeeppilot.xyz
         </div>
       </div>
     ),

@@ -19,17 +19,17 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 const siteUrl = 'https://pradeeppilot.xyz'
-const title = 'Pradeep — Full-Stack & Web3 Developer'
+const title = 'Pradeep — Full-Stack Engineer · AI & Developer Tools'
 const description =
-  "Chandrapradeep R — full-stack developer building AI agents, developer tools and Web3 infrastructure."
+  "Chandrapradeep R — full-stack developer building AI apps, developer tools, connected devices and smart contracts."
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
   keywords: [
-    'Chandrapradeep R', 'Web3 developer', 'Zero-knowledge proofs', 'Solidity engineer',
-    'ZK-SNARKs', 'Circom', 'on-chain agents', 'AI engineer India', 'blockchain internship',
+    'Chandrapradeep R', 'Full-stack engineer', 'Applied AI', 'Developer tools',
+    'TypeScript', 'AI agents', 'IoT', 'Web3',
   ],
   authors: [{ name: 'Chandrapradeep R', url: siteUrl }],
   creator: 'Chandrapradeep R',
@@ -43,7 +43,7 @@ export const metadata = {
     title,
     description,
     url: siteUrl,
-    siteName: 'Pradeep — Full-Stack & Web3 Developer',
+    siteName: 'Pradeep — Full-Stack Engineer · AI & Developer Tools',
     locale: 'en_US',
     type: 'website',
   },

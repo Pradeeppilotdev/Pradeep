@@ -934,3 +934,13 @@ html.dark .project-logo[src*="basedeployer"]{ filter:invert(0); }
   font-size: 16px;
 }
 .build-search:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.project-preview {
+  width: 100%; min-width: 0; aspect-ratio: 16/9; background: #111519;
+  border-radius: 10px; margin-bottom: 18px;
+}
+.command-preview {
+  display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  padding: 16px; font: 14px/1.6 var(--font-mono); color: #90e9ac; overflow-wrap: anywhere;
+}
+.command-preview span { font-size: 11px; letter-spacing: .12em; color: #adbac4; }
+.feat-grid > * { min-width: 0; }

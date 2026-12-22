@@ -25,7 +25,7 @@ export default function WorkSection() {
         {featuredProjects.map(p => <ProjectCard key={p.index} p={p} />)}
       </div>
 
-      <div className="section-label secondary"><ShinyText text="Recent builds" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></div>
+      <div className="section-label secondary"><ShinyText text="More builds" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></div>
       <BuildList items={moreProjects} />
       <SpecularButton
         className="view-all"

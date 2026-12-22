@@ -69,7 +69,7 @@ export default function Hero() {
           <span>CS Grad</span>
           <span className="sep">·</span>
           <RotatingText
-            texts={['Web3 + Agentic AI', 'ZK proofs', 'On-chain agents', 'Solidity']}
+            texts={['Full-stack engineering', 'Applied AI', 'Developer tools', 'Web3']}
             splitBy="words"
             rotationInterval={2400}
             transition={{ type: 'spring', damping: 28, stiffness: 260 }}
@@ -78,10 +78,10 @@ export default function Hero() {
         </div>
         <div className="statement-row">
           <div className="statement">
-            <span className="mask"><span className="mask-inner">I build systems that</span></span>
-            <span className="mask"><span className="mask-inner"><span className="accent-word">verify themselves</span></span></span>
-            <span className="mask"><span className="mask-inner">ZK proofs, on-chain agents,</span></span>
-            <span className="mask"><span className="mask-inner">and Web3 infrastructure.</span></span>
+            <span className="mask"><span className="mask-inner">I build AI apps and</span></span>
+            <span className="mask"><span className="mask-inner"><span className="accent-word">developer tools.</span></span></span>
+            <span className="mask"><span className="mask-inner">I also work with hardware</span></span>
+            <span className="mask"><span className="mask-inner">and smart contracts.</span></span>
           </div>
           <ParticleText
             className="hero-name"

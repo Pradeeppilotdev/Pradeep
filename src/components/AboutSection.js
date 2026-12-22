@@ -13,18 +13,18 @@ export default function AboutSection() {
       <div className="about about-with-card">
         <div className="about-copy">
           <p>
-            I&apos;m Chandrapradeep, a dev who loves to know how things work and explore them in detail. I literally learned everything only from exploring out of my curiosity... from knowing what web3 is and dwelling deeper, learning how things work on-chain. That was just an example, but I learn things pretty much faster and that needs to be adapted to what I build, because only then I&apos;ll know everything about it.
+            I&apos;m Chandrapradeep. I learn by building things that answer questions I&apos;m curious about. How much would you have to change an assumption before a conclusion flips? That question became Breakpoint, an AI app that lets you change the assumptions and watch the numbers update.
           </p>
           <p>
-            I love connecting with other devs... I participate in many hackathons just to connect with others, know what they build and how they learn stuff. And yeah, I&apos;m a good guy :) hehe
+            I also build tools for developers, experiment with connected hardware and write smart contracts. I keep going to hackathons because I love meeting other developers and seeing how they approach the same problem.
           </p>
         </div>
         <div className="about-card">
           <ProfileCard
             name="Pradeeppilot"
-            title="Full-Stack & Web3 Engineer"
+            title="Full-Stack Engineer"
             handle="pradeeppilot"
-            status="Open to Web3 / AI-native roles"
+            status="Open to engineering roles"
             contactText="Hire me"
             avatarUrl="/rope-logo-round.png"
             showUserInfo={false}
