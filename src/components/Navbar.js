@@ -12,7 +12,6 @@ export default function Navbar() {
   const [active,setActive] = useState('')
   const menu = useRef(null)
   useEffect(() => {
-    setOpen(false)
     function track() {
       const sections = ['work','about','contact'].filter(id =>
         document.getElementById(id)?.getBoundingClientRect().top <= innerHeight * .4)
@@ -20,7 +19,7 @@ export default function Navbar() {
       setActive(path !== '/' ? 'builds' : bottom ? 'contact' : sections.at(-1))
     }
     function dismiss(e) {
-      if (e.key === 'Escape') { setOpen(false); menu.current?.focus() }
+      if (e.key === 'Escape' && menu.current?.getAttribute('aria-expanded') === 'true') { setOpen(false); menu.current?.focus() }
       if (e.type === 'pointerdown' && !e.target.closest('nav')) setOpen(false)
     }
     track()

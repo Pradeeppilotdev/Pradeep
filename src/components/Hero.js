@@ -23,6 +23,8 @@ export default function Hero() {
             texts={['Full-stack engineering', 'Applied AI', 'Developer tools', 'Web3']}
             splitBy="words"
             rotationInterval={2400}
+            initial={{ y: '100%', opacity: 1 }}
+            exit={{ y: '-120%', opacity: 1 }}
             transition={{ type: 'spring', damping: 28, stiffness: 260 }}
             mainClassName="meta-rotate"
           />
