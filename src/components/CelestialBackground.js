@@ -161,7 +161,7 @@ export default function CelestialBackground() {
       ctx.fill()
     }
 
-    const draw = (t) => {
+    const draw = (t, step = 1) => {
       ctx.clearRect(0, 0, width, height)
 
       if (!isDark) {
@@ -173,9 +173,9 @@ export default function CelestialBackground() {
       const streak = isDark ? '255,255,255' : '17,17,17'
       shootingStars = shootingStars.filter(s => s.life < s.max)
       shootingStars.forEach(s => {
-        s.life += reduceMotion ? 0 : 0.016
-        s.x += s.vx
-        s.y += s.vy
+        s.life += reduceMotion ? 0 : 0.016 * step
+        s.x += s.vx * step
+        s.y += s.vy * step
         const p = s.life / s.max
         const a = Math.sin(p * Math.PI) * 0.85
         const tx = s.x - s.vx * s.len
@@ -199,7 +199,7 @@ export default function CelestialBackground() {
       const ink = isDark ? '242,242,240' : '20,20,20'
       const vis = isDark ? 1 : 2.4
       stars.forEach(s => {
-        s.x += s.drift * (reduceMotion ? 0 : 1)
+        s.x += s.drift * (reduceMotion ? 0 : step)
         if (s.x > width + 2) s.x = -2
         if (s.x < -2) s.x = width + 2
         const tw = 0.55 + 0.45 * Math.sin(t * s.tw + s.ph)
@@ -217,8 +217,19 @@ export default function CelestialBackground() {
       }
     }
 
+    let previous = 0
+    let activeUntil = 0
+    const wake = () => { activeUntil = performance.now() + 650 }
+    const inputs = ['pointermove','pointerdown','scroll','keydown']
     const loop = now => {
       if (disposed) return
+      const delta = now - previous
+      const active = now < activeUntil || shootingStars.length
+      if (delta < (active ? 15 : 32)) {
+        raf = requestAnimationFrame(loop)
+        return
+      }
+      previous = now
       const t = now / 1000
 
       if (!reduceMotion && now > nextShootAt) {
@@ -226,7 +237,7 @@ export default function CelestialBackground() {
         nextShootAt = now + random(3500, 7000)
       }
 
-      draw(t)
+      draw(t, Math.min(3,delta * .06))
       raf = window.requestAnimationFrame(loop)
     }
 
@@ -251,24 +262,25 @@ export default function CelestialBackground() {
       canvas.height = Math.max(1, Math.floor(height * dpr))
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       build()
+      if (reduceMotion) draw(0)
     }
 
     function onVisibility() {
       if (document.hidden) stop()
-      else start()
+      else if (!reduceMotion) start()
     }
 
     window.addEventListener('resize', resize)
     document.addEventListener('visibilitychange', onVisibility)
 
     resize()
-    if (reduceMotion) {
-      draw(0)
-    } else {
+    if (!reduceMotion) {
+      inputs.forEach(event=>window.addEventListener(event,wake,{passive:true}))
       start()
     }
 
     return () => {
+      inputs.forEach(event=>window.removeEventListener(event,wake))
       disposed = true
       stop()
       window.removeEventListener('resize', resize)

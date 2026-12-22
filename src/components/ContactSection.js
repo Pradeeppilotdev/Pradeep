@@ -13,7 +13,7 @@ export default function ContactSection() {
   }
   return (
     <div className="wrap" id="contact">
-      <div className="section-label"><ShinyText text="Contact" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></div>
+      <h2 className="section-label"><ShinyText text="Contact" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></h2>
       <div className="contact">
         <span className="mask"><span className="mask-inner"><a className="contact-big" href="mailto:chandrapradeepr@gmail.com">chandrapradeepr@gmail.com</a></span></span>
         <p className="contact-sub">Open to software engineering, AI and full-stack roles. Available remotely or anywhere in India.</p>

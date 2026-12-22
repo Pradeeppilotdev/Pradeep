@@ -141,7 +141,16 @@ const ParticleText = ({
       ctx.fill()
     }
 
+    let lastPaint = 0
+    let activeUntil = 0
     const render = now => {
+      animationFrame = null
+      if (!visible) return
+      if (!reducedMotion && !gathering && !pointer.active && now > activeUntil && now-lastPaint < 32) {
+        ensureRenderLoop()
+        return
+      }
+      lastPaint = now
       ctx.clearRect(0, 0, width, height)
 
       if (glow && !reducedMotion) {
@@ -219,7 +228,7 @@ const ParticleText = ({
 
       if (width <= 0 || height <= 0) return
 
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr = Math.min(window.devicePixelRatio || 1, navigator.hardwareConcurrency <= 4 ? 1.5 : 2)
       canvas.width = Math.max(1, Math.floor(width * dpr))
       canvas.height = Math.max(1, Math.floor(height * dpr))
       canvas.style.width = '100%'
@@ -352,6 +361,7 @@ const ParticleText = ({
     }
 
     const handlePointerLeave = () => {
+      activeUntil = performance.now() + 650
       pointer.active = false
     }
 

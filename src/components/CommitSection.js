@@ -1,14 +1,14 @@
 import ShinyText from '@/components/ShinyText'
-import ContributionGraph from '@/components/ContributionGraph'
+import Nearby from './Nearby'
 
 export default function CommitSection() {
   return (
     <div className="wrap" id="commits">
-      <div className="section-label">
+      <h2 className="section-label">
         <ShinyText text="GitHub activity" speed={2.5} color="var(--muted)" shineColor="var(--ink)" />
-      </div>
+      </h2>
       <div className="about">
-        <ContributionGraph />
+        <Nearby />
       </div>
     </div>
   )

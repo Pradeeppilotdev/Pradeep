@@ -1,3 +1,4 @@
+import { JsonLd, origin, metadataFor, author } from '@/lib/seo'
 import { projects } from '@/data/projects'
 import Preview from '@/components/Preview'
 import { notFound } from 'next/navigation'
@@ -9,12 +10,23 @@ async function lookup(params) {
 }
 export async function generateMetadata({params}) {
   const p=await lookup(params)
-  return {title:p.name+' · Pradeep',description:p.tagline,alternates:{canonical:'/builds/'+p.slug},
-    openGraph:{title:p.name,description:p.tagline,url:'/builds/'+p.slug}}
+  return metadataFor('/builds/'+p.slug, p.name+' — '+p.subject+' | Pradeep',
+    p.tagline, '/social/'+p.slug)
 }
 export default async function Case({params}) {
   const p=await lookup(params)
+  const url = origin+'/builds/'+p.slug
+  const source = p.links.find(link=>link.label==='Source')?.url
+  const crumbs = [['Home',origin+'/'],['Builds',origin+'/builds'],[p.name,url]]
   return <main className="wrap study">
+    <JsonLd nodes={[author,
+      {'@type':source?'SoftwareSourceCode':'CreativeWork', name:p.name, url,
+       description:p.desc, author:{'@id':author['@id']}, codeRepository:source,
+       image:origin+'/social/'+p.slug, keywords:p.tags.join(', ')},
+      {'@type':'BreadcrumbList', itemListElement:crumbs.map(([name,item],i)=>({
+        '@type':'ListItem', position:i+1, name, item
+      }))}
+    ]}/>
     <a className="pill" href="/builds">← All builds</a>
     <h1>{p.name}</h1>
     <p className="lead">{p.tagline}</p>

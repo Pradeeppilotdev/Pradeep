@@ -10,13 +10,13 @@ export default function WorkSection() {
 
   return (
     <div className="wrap" id="work">
-      <div className="section-label"><ShinyText text="Featured projects" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></div>
+      <h2 className="section-label"><ShinyText text="Featured projects" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></h2>
 
       <div className="feat-grid">
         {featuredProjects.map(p => <ProjectCard key={p.index} p={p} />)}
       </div>
 
-      <div className="section-label secondary"><ShinyText text="More builds" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></div>
+      <h2 className="section-label secondary"><ShinyText text="More builds" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></h2>
       <BuildList items={moreProjects} />
       <a href="/builds" className="pill view-all">View all {projects.length} builds →</a>
     </div>

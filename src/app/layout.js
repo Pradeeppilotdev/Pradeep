@@ -12,17 +12,19 @@ const inter = Inter({
 })
 
 const jetbrainsMono = JetBrains_Mono({
+  preload: false,
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-mono',
 })
 
 const siteUrl = 'https://pradeeppilot.xyz'
-const title = 'Pradeep — Full-Stack Engineer · AI & Developer Tools'
+const title = 'Chandrapradeep R (Pradeep) — Full-Stack Engineer & AI Developer'
 const description =
-  "Chandrapradeep R — full-stack developer building AI apps, developer tools, connected devices and smart contracts."
+  "Explore Chandrapradeep’s projects in applied AI, full-stack development, developer tools, IoT and Web3. View demos, engineering case studies and open-source work."
 
 export const metadata = {
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? {google:process.env.GOOGLE_SITE_VERIFICATION} : undefined,
   metadataBase: new URL(siteUrl),
   title,
   description,
@@ -42,7 +44,7 @@ export const metadata = {
     title,
     description,
     url: siteUrl,
-    siteName: 'Pradeep — Full-Stack Engineer · AI & Developer Tools',
+    siteName: 'Chandrapradeep R (Pradeep) — Full-Stack Engineer & AI Developer',
     locale: 'en_US',
     type: 'website',
   },

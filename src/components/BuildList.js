@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useCallback, useState } from 'react'
 import { createPortal } from 'react-dom'
-import gsap from 'gsap'
-import MorphSlider from '@/components/MorphSlider'
+import dynamic from 'next/dynamic'
+import assets from '@/data/images.json'
+
+const MorphSlider = dynamic(() => import('./MorphSlider'), {ssr:false})
 
 function buildImages(p) {
   const sources = p.media?.images?.length ? p.media.images : [p.poster].filter(Boolean)
-  return sources.map(src => ({ image: src }))
+  return sources.map(src => ({ image: assets[src]?.src || src, original: src }))
 }
 
 function ProjectLogo({ name }) {
@@ -20,7 +22,7 @@ function ProjectLogo({ name }) {
     )
   }
   if (name === 'Base Deployer') {
-    return <img className="project-logo" src="/basedeployer.svg" alt="" />
+    return <img loading="lazy" width="28" height="28" className="project-logo" src="/basedeployer.svg" alt="" />
   }
   return null
 }
@@ -30,7 +32,7 @@ function ProjectLinks({ links }) {
     return (
       <div className="work-links">
         {links.map(link => (
-          <a key={link.label} href={link.url} target={link.url.startsWith("/") ? "_self" : "_blank"} rel="noopener">{link.label}</a>
+          <a aria-label={link.accessibleName} key={link.label} href={link.url} target={link.url.startsWith("/") ? "_self" : "_blank"} rel="noopener">{link.label}</a>
         ))}
       </div>
     )
@@ -38,7 +40,7 @@ function ProjectLinks({ links }) {
   return <div className="work-links work-links-pending">Write-up coming soon</div>
 }
 
-function BuildMedia({ images }) {
+function BuildMedia({ images, name }) {
   const [index, setIndex] = useState(0)
   const [open, setOpen] = useState(false)
   const [coarse, setCoarse] = useState(false)
@@ -119,7 +121,7 @@ function BuildMedia({ images }) {
               <button className="arc-nav prev" onClick={() => setIndex(i => (i - 1 + images.length) % images.length)} aria-label="Previous">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
               </button>
-              <img className="arc-gallery-img" src={images[index].image} alt="" />
+              <img className="arc-gallery-img" src={images[index].original} alt={name+" screenshot "+(index+1)} />
               <button className="arc-nav next" onClick={() => setIndex(i => (i + 1) % images.length)} aria-label="Next">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
               </button>
@@ -133,46 +135,16 @@ function BuildMedia({ images }) {
 }
 
 export default function BuildList({ items }) {
-  const itemsRef = useRef([])
   const [expandedIndex, setExpandedIndex] = useState(null)
 
   const toggleAccordion = useCallback(index => {
     setExpandedIndex(prev => (prev === index ? null : index))
   }, [])
 
-  useEffect(() => {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-    itemsRef.current.forEach((otherItem, i) => {
-      if (i !== expandedIndex && otherItem?.classList.contains('expanded')) {
-        otherItem.classList.remove('expanded')
-        otherItem.querySelector('.work-head').setAttribute('aria-expanded', 'false')
-        const b = otherItem.querySelector('.work-body')
-        gsap.to(b, { height: 0, overwrite: true, duration: reduced ? 0 : 0.24, ease: 'power3.inOut' })
-      }
-    })
-
-    if (expandedIndex == null) return
-    const item = itemsRef.current[expandedIndex]
-    if (!item) return
-    item.classList.add('expanded')
-    item.querySelector('.work-head').setAttribute('aria-expanded', 'true')
-    const body = item.querySelector('.work-body')
-    const inner = item.querySelector('.work-body-inner')
-    gsap.set(body, { height: 'auto' })
-    const h = body.offsetHeight
-    gsap.fromTo(body, { height: 0 }, { height: h, onComplete: () => gsap.set(body, { height: 'auto' }), overwrite: true, duration: reduced ? 0 : 0.32, ease: 'power3.inOut' })
-    if (reduced) return
-    gsap.fromTo(
-      inner.querySelectorAll('.work-ag-morph, .work-tagline, .work-desc, .work-highlight, .work-tags, .work-links'),
-      { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, duration: 0.35, stagger: 0.06, ease: 'power2.out', delay: 0.05 }
-    )
-  }, [expandedIndex])
-
   return (
     <div className="work-list">
       {items.map((p, i) => (
-        <div className="work-item" key={p.index} ref={el => itemsRef.current[i] = el}>
+        <div className={expandedIndex===i ? 'work-item expanded' : 'work-item'} key={p.index}>
           <button
             className="work-head"
             aria-expanded={expandedIndex === i}
@@ -192,7 +164,7 @@ export default function BuildList({ items }) {
             <span className="work-arrow">→</span>
           </button>
           <div className="work-body" inert={expandedIndex !== i}>
-            <div className="work-body-inner">
+            <div className="work-clip"><div className="work-body-inner">
               <div className="work-copy">
                 <p className="work-tagline">{p.tagline}</p>
                 <p className="work-desc">{p.desc}</p>
@@ -204,12 +176,12 @@ export default function BuildList({ items }) {
                     {p.tags.map(tag => <span key={tag}>{tag}</span>)}
                   </div>
                 )}
-                <ProjectLinks links={[{label:"Case study →",url:"/builds/"+p.slug}, ...p.links]} />
+                <ProjectLinks links={[{label:"Case study →",accessibleName:"Case study → "+p.name,url:"/builds/"+p.slug}, ...p.links]} />
               </div>
               {expandedIndex === i && buildImages(p).length > 0 && (
-                <BuildMedia images={buildImages(p)} />
+                <BuildMedia name={p.name} images={buildImages(p)} />
               )}
-            </div>
+            </div></div>
           </div>
         </div>
       ))}

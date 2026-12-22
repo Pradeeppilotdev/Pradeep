@@ -277,7 +277,11 @@ class MorphEngine {
     this.loadTextures()
 
     this.boundLoop = this.loop.bind(this)
-    this.raf = requestAnimationFrame(this.boundLoop)
+    this.visibility = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(this.raf)
+      if (entry.isIntersecting) this.raf = requestAnimationFrame(this.boundLoop)
+    })
+    this.visibility.observe(this.container)
   }
 
   loadTextures() {
@@ -319,6 +323,12 @@ class MorphEngine {
   }
 
   loop(t) {
+    // Preserve shader drift at idle and full-rate rendering during interaction.
+    if (!this.dragging && !this.animating && t-this.lastPaint < 32) {
+      this.raf = requestAnimationFrame(this.boundLoop)
+      return
+    }
+    this.lastPaint = t
     this.program.uniforms.uTime.value = t * 0.001
     if (!this.dragging && !this.animating) this.syncOptions()
     this.renderer.render({ scene: this.mesh })
@@ -452,10 +462,12 @@ class MorphEngine {
 
   onContextLost(e) {
     e.preventDefault()
+    this.visibility.disconnect()
     cancelAnimationFrame(this.raf)
   }
 
   destroy() {
+    this.visibility.disconnect()
     cancelAnimationFrame(this.raf)
     if (this.tween) this.tween.kill()
     this.resizeObserver.disconnect()

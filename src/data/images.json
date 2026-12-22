@@ -1,0 +1,206 @@
+{
+  "/arczk-preview.png": {
+    "width": 1060,
+    "height": 849,
+    "src": "/media/45616712207e.webp",
+    "srcSet": "/media/40c5cc91889b.webp 480w, /media/baefe8a518e0.webp 800w, /media/45616712207e.webp 1060w"
+  },
+  "/onchainroamers0.jpeg": {
+    "width": 680,
+    "height": 343,
+    "src": "/media/bc528115e909.webp",
+    "srcSet": "/media/f035b91a3f6d.webp 480w, /media/bc528115e909.webp 680w"
+  },
+  "/onchainroamers1.jpeg": {
+    "width": 1910,
+    "height": 923,
+    "src": "/media/893787c59912.webp",
+    "srcSet": "/media/f4c0573baee7.webp 480w, /media/904621f0bf37.webp 800w, /media/c5806829bdb1.webp 1200w, /media/893787c59912.webp 1910w"
+  },
+  "/onchainroamers2.jpeg": {
+    "width": 1912,
+    "height": 909,
+    "src": "/media/24e34a0daef3.webp",
+    "srcSet": "/media/34b76f104b84.webp 480w, /media/9793ee1e59e6.webp 800w, /media/24dc838d8d50.webp 1200w, /media/24e34a0daef3.webp 1912w"
+  },
+  "/onchainroamers3.jpeg": {
+    "width": 1599,
+    "height": 915,
+    "src": "/media/9a398998053c.webp",
+    "srcSet": "/media/f0157e90df99.webp 480w, /media/181bec484504.webp 800w, /media/d0b861c351a1.webp 1200w, /media/9a398998053c.webp 1599w"
+  },
+  "/base1.png": {
+    "width": 399,
+    "height": 766,
+    "src": "/media/6a8c1996f5a8.webp",
+    "srcSet": "/media/6a8c1996f5a8.webp 399w"
+  },
+  "/base2.png": {
+    "width": 399,
+    "height": 766,
+    "src": "/media/a8fcdbbea8c4.webp",
+    "srcSet": "/media/a8fcdbbea8c4.webp 399w"
+  },
+  "/base3.png": {
+    "width": 399,
+    "height": 766,
+    "src": "/media/1f058399b8d9.webp",
+    "srcSet": "/media/1f058399b8d9.webp 399w"
+  },
+  "/base4.png": {
+    "width": 399,
+    "height": 766,
+    "src": "/media/d01528baab49.webp",
+    "srcSet": "/media/d01528baab49.webp 399w"
+  },
+  "/base5.png": {
+    "width": 399,
+    "height": 766,
+    "src": "/media/0753e27db8e0.webp",
+    "srcSet": "/media/0753e27db8e0.webp 399w"
+  },
+  "/base6.png": {
+    "width": 399,
+    "height": 766,
+    "src": "/media/720c1b4d607b.webp",
+    "srcSet": "/media/720c1b4d607b.webp 399w"
+  },
+  "/base7.png": {
+    "width": 399,
+    "height": 766,
+    "src": "/media/cc4ff7c08397.webp",
+    "srcSet": "/media/cc4ff7c08397.webp 399w"
+  },
+  "/ghostnetai.jpeg": {
+    "width": 1911,
+    "height": 966,
+    "src": "/media/4a4175f6f625.webp",
+    "srcSet": "/media/b0ba885005ea.webp 480w, /media/dc1bfca1cde0.webp 800w, /media/88ddcfc5259a.webp 1200w, /media/4a4175f6f625.webp 1911w"
+  },
+  "/ghostnetai1.jpeg": {
+    "width": 1685,
+    "height": 850,
+    "src": "/media/cdeba5cba198.webp",
+    "srcSet": "/media/7960cae0e1e2.webp 480w, /media/bfb621552996.webp 800w, /media/fd96061c3209.webp 1200w, /media/cdeba5cba198.webp 1685w"
+  },
+  "/ghostnetai2.jpeg": {
+    "width": 1911,
+    "height": 966,
+    "src": "/media/6b4bbd5b908d.webp",
+    "srcSet": "/media/b8f5f6a1e4ab.webp 480w, /media/30d9f9222eaa.webp 800w, /media/482d87eae6ba.webp 1200w, /media/6b4bbd5b908d.webp 1911w"
+  },
+  "/chainguard.png": {
+    "width": 1919,
+    "height": 941,
+    "src": "/media/65f35aff2acd.webp",
+    "srcSet": "/media/e7e8a33570fc.webp 480w, /media/420665fdc4ea.webp 800w, /media/bedc84924ce4.webp 1200w, /media/65f35aff2acd.webp 1919w"
+  },
+  "/chainguard1.png": {
+    "width": 1919,
+    "height": 941,
+    "src": "/media/bf68e71d1794.webp",
+    "srcSet": "/media/dabc1bd384a1.webp 480w, /media/1c98ea719421.webp 800w, /media/d60caccf7113.webp 1200w, /media/bf68e71d1794.webp 1919w"
+  },
+  "/chainguard2.png": {
+    "width": 1920,
+    "height": 923,
+    "src": "/media/f418571b9a37.webp",
+    "srcSet": "/media/a499eb50e428.webp 480w, /media/6b7015327d91.webp 800w, /media/604b99cf38e8.webp 1200w, /media/f418571b9a37.webp 1920w"
+  },
+  "/chainguard3.png": {
+    "width": 1920,
+    "height": 923,
+    "src": "/media/1dd2e0f72980.webp",
+    "srcSet": "/media/a7f7211f5813.webp 480w, /media/f6041b4a5012.webp 800w, /media/1f401d6aea68.webp 1200w, /media/1dd2e0f72980.webp 1920w"
+  },
+  "/MonadXP1.png": {
+    "width": 1920,
+    "height": 948,
+    "src": "/media/81c7b484ce17.webp",
+    "srcSet": "/media/84ec02f4b318.webp 480w, /media/9e1fdcfe8ccf.webp 800w, /media/742915584dea.webp 1200w, /media/81c7b484ce17.webp 1920w"
+  },
+  "/MonadXP2.png": {
+    "width": 1920,
+    "height": 948,
+    "src": "/media/004c74123299.webp",
+    "srcSet": "/media/e13316db8537.webp 480w, /media/f8d92ce97f3d.webp 800w, /media/2fdfbdbffddf.webp 1200w, /media/004c74123299.webp 1920w"
+  },
+  "/MonadXP3.png": {
+    "width": 1920,
+    "height": 948,
+    "src": "/media/ab7ae64650da.webp",
+    "srcSet": "/media/ad32cefde094.webp 480w, /media/cc39b9774e29.webp 800w, /media/a3172dae0a2e.webp 1200w, /media/ab7ae64650da.webp 1920w"
+  },
+  "/MonadXP4.png": {
+    "width": 1920,
+    "height": 948,
+    "src": "/media/4d0260018d6a.webp",
+    "srcSet": "/media/1325608d6da1.webp 480w, /media/67ddb3f3fcea.webp 800w, /media/9f305ed74c4d.webp 1200w, /media/4d0260018d6a.webp 1920w"
+  },
+  "/johnwrizz0.png": {
+    "width": 1920,
+    "height": 943,
+    "src": "/media/1d0adcd66f2d.webp",
+    "srcSet": "/media/3ff9fc76a611.webp 480w, /media/a521680f3bca.webp 800w, /media/207b226be4a2.webp 1200w, /media/1d0adcd66f2d.webp 1920w"
+  },
+  "/johnwrizz1.png": {
+    "width": 1920,
+    "height": 943,
+    "src": "/media/b1b187c6a4e5.webp",
+    "srcSet": "/media/addec35dd354.webp 480w, /media/1e0a30d46e81.webp 800w, /media/942e5184ef35.webp 1200w, /media/b1b187c6a4e5.webp 1920w"
+  },
+  "/johnwrizz2.jpeg": {
+    "width": 1280,
+    "height": 625,
+    "src": "/media/caefea2f24b8.webp",
+    "srcSet": "/media/8f88dc768a86.webp 480w, /media/d1e325d1566e.webp 800w, /media/59519014311a.webp 1200w, /media/caefea2f24b8.webp 1280w"
+  },
+  "/johnwrizz3.jpeg": {
+    "width": 1916,
+    "height": 968,
+    "src": "/media/a0152a83a7f9.webp",
+    "srcSet": "/media/1ce9f94f64f0.webp 480w, /media/76b0b005e6b6.webp 800w, /media/0f570cb7e7f5.webp 1200w, /media/a0152a83a7f9.webp 1916w"
+  },
+  "/groundtruth1.png": {
+    "width": 1918,
+    "height": 948,
+    "src": "/media/c5f0b51e51b8.webp",
+    "srcSet": "/media/3e204a71acdf.webp 480w, /media/c8d156677bbb.webp 800w, /media/93c58948986b.webp 1200w, /media/c5f0b51e51b8.webp 1918w"
+  },
+  "/groundtruth2.png": {
+    "width": 1918,
+    "height": 948,
+    "src": "/media/7ee6efbd4e03.webp",
+    "srcSet": "/media/3fc1d1b5abc4.webp 480w, /media/2c5ab19c4238.webp 800w, /media/642646518c9e.webp 1200w, /media/7ee6efbd4e03.webp 1918w"
+  },
+  "/groundtruth3.png": {
+    "width": 1918,
+    "height": 948,
+    "src": "/media/2b6609b08f9c.webp",
+    "srcSet": "/media/e64bdbb2856c.webp 480w, /media/a973b8c60472.webp 800w, /media/19dd6d520925.webp 1200w, /media/2b6609b08f9c.webp 1918w"
+  },
+  "/groundtruth4.png": {
+    "width": 1918,
+    "height": 948,
+    "src": "/media/32b1925243f1.webp",
+    "srcSet": "/media/6d1d9fa565ac.webp 480w, /media/f38e97b95bfc.webp 800w, /media/da961e694277.webp 1200w, /media/32b1925243f1.webp 1918w"
+  },
+  "/groundtruth5.png": {
+    "width": 1918,
+    "height": 948,
+    "src": "/media/3e57fe7ae470.webp",
+    "srcSet": "/media/68137214ad7f.webp 480w, /media/71797f979aab.webp 800w, /media/0cd05b56783c.webp 1200w, /media/3e57fe7ae470.webp 1918w"
+  },
+  "/breakpoint.jpg": {
+    "width": 960,
+    "height": 600,
+    "src": "/breakpoint.jpg",
+    "srcSet": "/media/e45a9c7d6695.webp 480w, /media/78187d71aefb.webp 720w, /media/611f69ab21f0.webp 800w, /breakpoint.jpg 960w"
+  },
+  "/rope-logo-round.png": {
+    "width": 512,
+    "height": 512,
+    "src": "/media/ca2996e9fe4b.webp",
+    "srcSet": "/media/647b62961218.webp 480w, /media/ca2996e9fe4b.webp 512w"
+  }
+}

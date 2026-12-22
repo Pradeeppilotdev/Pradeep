@@ -1054,3 +1054,21 @@ html:has(dialog[open]){overflow:hidden}
 .view-all.pill{width:fit-content;margin:24px 0 38px}
 @media(max-width:360px){.intro-links-row a{padding:0 7px;font-size:11px}}
 @media(min-width:901px) and (max-width:1050px){.feat-card{padding:18px 12px}.command-preview{font-size:11px}}
+
+/* Keep the gallery's code and assets off the initial render path. */
+.work-body{display:grid;height:auto;grid-template-rows:0fr;transition:grid-template-rows .24s cubic-bezier(.65,0,.35,1)}
+.work-clip{overflow:hidden;min-height:0}
+.expanded .work-body{grid-template-rows:1fr;transition-duration:.32s}
+@media(prefers-reduced-motion:no-preference){
+  .expanded .work-copy > *,.expanded .work-ag-morph{animation:arrive .35s ease-out .05s backwards}
+  .expanded .work-copy > :nth-child(2){animation-delay:.11s}
+  .expanded .work-copy > :nth-child(3){animation-delay:.17s}
+  .expanded .work-copy > :nth-child(4){animation-delay:.23s}
+  .expanded .work-copy > :nth-child(5){animation-delay:.29s}
+}
+.meta-rotate{height:1.5em;flex-wrap:nowrap}
+.profile-slot{min-height:min(70svh,440px)}
+.activity-slot{min-height:184px}
+@media(max-width:768px){.profile-slot{min-height:0;width:min(60vw,260px);aspect-ratio:.718}}
+@media(max-width:480px){.profile-slot{width:min(62vw,240px)}}
+@media(max-width:320px){.profile-slot{width:min(64vw,220px)}}

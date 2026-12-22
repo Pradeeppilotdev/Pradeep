@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from 'react'
+import { forwardRef, useRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 function cn(...classes) {
@@ -134,14 +134,20 @@ const RotatingText = forwardRef((props, ref) => {
     [next, previous, jumpTo, reset]
   )
 
+  const label = useRef(null)
   useEffect(() => {
     if (!auto || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const intervalId = setInterval(next, rotationInterval)
-    return () => clearInterval(intervalId)
+    let timer
+    const observer = new IntersectionObserver(([entry]) => {
+      clearInterval(timer)
+      if (entry.isIntersecting) timer = setInterval(next, rotationInterval)
+    })
+    observer.observe(label.current)
+    return () => { observer.disconnect(); clearInterval(timer) }
   }, [next, rotationInterval, auto])
 
   return (
-    <motion.span className={cn('text-rotate', mainClassName)} {...rest} layout transition={transition}>
+    <motion.span ref={label} className={cn('text-rotate', mainClassName)} {...rest} layout transition={transition}>
       <span className="text-rotate-sr-only">{texts[currentTextIndex]}</span>
       <AnimatePresence mode={animatePresenceMode} initial={animatePresenceInitial}>
         <motion.span

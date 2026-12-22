@@ -39,7 +39,13 @@ export default function TiltCard({
     return () => window.removeEventListener('tilt:reset', reset)
   }, [rotateX, rotateY, scale])
 
-  function handleMouse(e) {
+  const frame = useRef(0)
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
+  function handleMouse({clientX,clientY}) {
+    cancelAnimationFrame(frame.current)
+    frame.current = requestAnimationFrame(() => updateTilt({clientX,clientY}))
+  }
+  function updateTilt(e) {
     if (!ref.current) return
     const rect = ref.current.getBoundingClientRect()
     ref.current.style.setProperty('--mx', (e.clientX-rect.left)+'px')
@@ -55,6 +61,7 @@ export default function TiltCard({
   }
 
   function handleMouseLeave() {
+    cancelAnimationFrame(frame.current)
     scale.set(1)
     rotateX.set(0)
     rotateY.set(0)

@@ -1,7 +1,10 @@
 'use client'
+import images from '@/data/images.json'
 import { useRef, useState } from 'react'
 
-export default function Preview({p}) {
+export default function Preview({p, featured = false}) {
+  const image = images[p.poster || '/breakpoint.jpg'] || {src:p.poster}
+  const sizes = featured ? '(max-width: 760px) calc(100vw - 48px), (max-width: 900px) 85vw, (max-width: 1400px) 30vw, 390px' : '(max-width: 840px) 94vw, 744px'
   const modal = useRef(null)
   const player = useRef(null)
   const [step,setStep] = useState(0)
@@ -12,14 +15,16 @@ export default function Preview({p}) {
     <code key={run}>$ {p.command}</code>
     <samp key={'result'+run}>users.ts:1 · High severity<br/>N+1 query inside a loop</samp>
   </button>
-  if (!video) return p.poster ? <img className="case-image" src={p.poster} alt={p.name+' interface'}/> : null
+  if (!video) return p.poster ? <img className="case-image" sizes={sizes} {...image} decoding="async" alt={p.name+' interface'}/> : null
   const stages=['Lock USDC','Verify proof','Release funds']
   return <>
     <button className="project-preview film" aria-label={'Play '+p.name+' demo'} onClick={()=>{
       modal.current.showModal()
       player.current.play().catch(()=>{})
     }}>
-      <img src={p.poster || '/breakpoint.jpg'} alt=""/>
+      <img {...image} sizes={sizes} decoding="async" alt=""
+        loading={featured && !p.walkthrough ? 'lazy' : 'eager'}
+        fetchPriority={p.walkthrough ? 'high' : 'auto'}/>
       <span>▶ Play demo</span>
     </button>
     <dialog ref={modal} data-lenis-prevent aria-label={p.name+' demo'} onClose={()=>player.current.pause()} onClick={e=>{if(e.target===modal.current) modal.current.close()}}>

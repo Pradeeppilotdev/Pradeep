@@ -16,6 +16,15 @@ function hexToRgb(hex) {
   return [(v >> 16) & 255, (v >> 8) & 255, v & 255]
 }
 
+let activity
+function loadActivity() {
+  if (!activity) activity = fetch(API).then(response => {
+    if (!response.ok) throw new Error('GitHub activity unavailable')
+    return response.json()
+  }).catch(error => { activity = null; throw error })
+  return activity
+}
+
 export default function ContributionGraph() {
   const { theme } = useTheme()
   const ref = useRef(null)
@@ -64,9 +73,7 @@ export default function ContributionGraph() {
     ;(async () => {
       const countMap = new Map()
       try {
-        const res = await fetch(API, { mode: 'cors' })
-        if (!res.ok) throw new Error('api')
-        const data = await res.json()
+        const data = await loadActivity()
         if (Array.isArray(data.contributions)) {
           data.contributions.forEach(c => {
             countMap.set(c.date, typeof c.count === 'number' ? c.count : 0)

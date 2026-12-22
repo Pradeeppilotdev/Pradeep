@@ -13,7 +13,7 @@ function ProjectLogo({ name }) {
     )
   }
   if (name === 'Base Deployer') {
-    return <img className="project-logo" src="/basedeployer.svg" alt="" />
+    return <img loading="lazy" width="28" height="28" className="project-logo" src="/basedeployer.svg" alt="" />
   }
   return null
 }
@@ -23,7 +23,7 @@ function ProjectLinks({ links }) {
     return (
       <div className="work-links">
         {links.map(link => (
-          <a key={link.label} href={link.url} target={link.url.startsWith("/") ? "_self" : "_blank"} rel="noopener">{link.label}</a>
+          <a aria-label={link.accessibleName} key={link.label} href={link.url} target={link.url.startsWith("/") ? "_self" : "_blank"} rel="noopener">{link.label}</a>
         ))}
       </div>
     )
@@ -41,7 +41,7 @@ export default function ProjectCard({ p }) {
           {p.context}
         </span>
       </div>
-      <Preview p={p} />
+      <Preview p={p} featured />
       <h3 className="feat-name">
         {p.name}
         <ProjectLogo name={p.name} />
@@ -52,7 +52,7 @@ export default function ProjectCard({ p }) {
       <div className="work-tags">
         {p.tags.map(tag => <span key={tag}>{tag}</span>)}
       </div>
-      <ProjectLinks links={[{label:"Case study →",url:"/builds/"+p.slug}, ...p.links]} />
+      <ProjectLinks links={[{label:"Case study →",accessibleName:"Case study → "+p.name,url:"/builds/"+p.slug}, ...p.links]} />
     </TiltCard>
   )
 }

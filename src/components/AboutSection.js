@@ -1,7 +1,8 @@
 'use client'
 
 import ShinyText from '@/components/ShinyText'
-import ProfileCard from '@/components/ProfileCard'
+import Nearby from './Nearby'
+import images from '@/data/images.json'
 import { useRouter } from 'next/navigation'
 
 export default function AboutSection() {
@@ -9,7 +10,7 @@ export default function AboutSection() {
 
   return (
     <div className="wrap" id="about">
-      <div className="section-label"><ShinyText text="About" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></div>
+      <h2 className="section-label"><ShinyText text="About" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></h2>
       <div className="about about-with-card">
         <div className="about-copy">
           <p>
@@ -20,13 +21,13 @@ export default function AboutSection() {
           </p>
         </div>
         <div className="about-card">
-          <ProfileCard
+          <Nearby profile
             name="Pradeeppilot"
             title="Full-Stack Engineer"
             handle="pradeeppilot"
             status="Open to engineering roles"
             contactText="Hire me"
-            avatarUrl="/rope-logo-round.png"
+            avatarUrl={images['/rope-logo-round.png'].src}
             showUserInfo={false}
             enableTilt={true}
             enableMobileTilt={false}

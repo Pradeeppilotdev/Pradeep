@@ -2,6 +2,7 @@ export const projects = [
   {
     name: 'Breakpoint',
     slug: 'breakpoint',
+    subject: 'Interactive AI research and data analysis',
     categories: ["AI"],
     challenge: "How can someone check whether a ranking survives a change in assumptions?",
     decision: "Separate evidence retrieval from arithmetic. The interface can explore different weights without asking a model to invent new numbers.",
@@ -18,6 +19,7 @@ export const projects = [
   {
     name: 'Scale Audit',
     slug: 'scale-audit',
+    subject: 'Node.js performance analysis CLI',
     categories: ["DevTools"],
     challenge: "How can reviewers catch code that slows down as a dataset grows?",
     decision: "Inspect source code at review time. A finding points to a line to investigate, while production capacity still requires measurement.",
@@ -35,6 +37,7 @@ export const projects = [
   {
     name: 'ArcZK',
     slug: 'arczk',
+    subject: 'Zero-knowledge USDC escrow',
     categories: ["Web3"],
     challenge: "Who decides when escrowed funds can move?",
     decision: "Generate the proof in the browser and check it in a contract. Settlement depends on the condition encoded in the circuit.",
@@ -54,6 +57,7 @@ export const projects = [
   {
     name: 'Countersign',
     slug: 'countersign',
+    subject: 'AI agent invoice payments on NEAR',
     categories: ["AI", "Web3"],
     challenge: "What if a worker crashes after sending payment but before recording success?",
     decision: "Keep the payment decision in the vault. A retry must pass the same service-week check as the original request.",
@@ -70,6 +74,7 @@ export const projects = [
   {
     name: 'OnChain Roamers',
     slug: 'onchain-roamers',
+    subject: 'IoT checkpoint payments with Hyperledger',
     categories: ["IoT", "Web3"],
     challenge: "How can a physical checkpoint trigger a digital payment?",
     decision: "Separate device reporting from settlement. Signed events cross a webhook boundary before the ledger evaluates them.",
@@ -94,6 +99,7 @@ export const projects = [
   {
     name: 'Base Deployer',
     slug: 'base-deployer',
+    subject: 'One-tap smart contract deployment',
     categories: ["DevTools", "Web3"],
     challenge: "How can a first-time deployer verify what went live?",
     decision: "Pair templates with post-deployment checks so the same interface can show the resulting contract and its history.",
@@ -122,6 +128,7 @@ export const projects = [
   {
     name: 'GhostNet',
     slug: 'ghostnet',
+    subject: 'Wallet coordination alerts',
     categories: ["Web3"],
     challenge: "Which wallet movements are worth a trader’s attention?",
     decision: "Look for timing across related wallets before sending an alert. Coordinated activity is a signal for investigation.",
@@ -142,6 +149,7 @@ export const projects = [
   {
     name: 'ChainGuard',
     slug: 'chainguard',
+    subject: 'AI fraud detection for UPI payments',
     categories: ["AI"],
     challenge: "How can an unusual payment be reviewed before settlement?",
     decision: "Separate anomaly scoring from interpretation so the analyst receives structured signals about the transaction.",
@@ -166,6 +174,7 @@ export const projects = [
   {
     name: 'MonadXP',
     slug: 'monadxp',
+    subject: 'Interactive Monad app directory',
     categories: ["Web3"],
     challenge: "How can visitors find relevant apps in a changing ecosystem?",
     decision: "Offer a spatial view for exploration and a list for direct lookup. Favorites give returning users a shortcut.",
@@ -186,6 +195,7 @@ export const projects = [
   {
     name: 'JohnWRizzKid',
     slug: 'johnwrizzkid',
+    subject: 'On-chain frame viewer',
     categories: ["Games", "Web3"],
     challenge: "How do you keep a frame viewer usable when every frame advances on-chain?",
     decision: "Use sponsored transactions and batch viewing to reduce repeated wallet interactions.",
@@ -206,6 +216,7 @@ export const projects = [
   {
     name: 'GroundTruth',
     slug: 'groundtruth',
+    subject: 'AI startup feasibility reports',
     categories: ["AI"],
     challenge: "How can a feasibility estimate reflect local costs and user preferences?",
     decision: "Pause for confirmation before finalizing the assumptions. The user can correct inputs while the estimate is still being assembled.",
