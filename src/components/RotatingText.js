@@ -148,7 +148,7 @@ const RotatingText = forwardRef((props, ref) => {
 
   return (
     <motion.span ref={label} className={cn('text-rotate', mainClassName)} {...rest} layout transition={transition}>
-      <span className="text-rotate-sr-only">{texts[currentTextIndex]}</span>
+      <span className="text-rotate-sr-only">{texts.join(', ')}</span>
       <AnimatePresence mode={animatePresenceMode} initial={animatePresenceInitial}>
         <motion.span
           key={currentTextIndex}

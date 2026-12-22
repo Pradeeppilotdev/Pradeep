@@ -1,3 +1,4 @@
+import SmoothScroll from '@/components/SmoothScroll'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import ThemeProvider from '@/components/ThemeProvider'
 import Navbar from '@/components/Navbar'
@@ -68,6 +69,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ThemeProvider>
+          <SmoothScroll />
           <CelestialBackground />
             <div style={{ position: 'relative', zIndex: 1 }}>
               <Navbar />
