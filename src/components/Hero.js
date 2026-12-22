@@ -17,7 +17,7 @@ export default function Hero() {
     <div className="wrap">
       <div className="intro">
         <div className="meta-row">
-          <span>Final-year CSE · Class of 2027</span>
+          <span>CS enthusiast</span>
           <span className="sep">·</span>
           <RotatingText
             texts={['Full-stack engineering', 'Applied AI', 'Developer tools', 'Web3']}
