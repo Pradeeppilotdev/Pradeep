@@ -63,7 +63,7 @@ const notes = {
   ]
 }
 
-export default function EngineeringNotes({ slug }) {
+export default function renderEngineeringNotes({ slug }) {
   if (slug === 'scale-audit') return <>
     <ol className="pipeline" aria-label="Data flow">{['TypeScript source','Syntax tree','Rule checks','CI report'].map(step=><li key={step}>{step}</li>)}</ol>
     <h2>From 101 queries to two</h2>
@@ -91,6 +91,7 @@ for (const user of users) {
     <p>npm recorded 2,257 downloads in the launch month starting October 15, 624 in November and 595 from December 1–28, 2026. Repeat installs and CI runs can contribute to the total.</p>
     <DownloadHistory/>
   </>
+  if (!notes[slug]) return null
   const [steps, title, example, constraint] = notes[slug]
   return <>
     <ol className="pipeline" aria-label="Data flow">{steps.map(step=><li key={step}>{step}</li>)}</ol>

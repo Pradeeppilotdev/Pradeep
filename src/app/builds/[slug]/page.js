@@ -1,6 +1,6 @@
 import { details } from '@/data/caseDetails'
 import { articles } from '@/data/articles'
-import EngineeringNotes from '@/components/EngineeringNotes'
+import renderEngineeringNotes from '@/components/EngineeringNotes'
 import { JsonLd, origin, metadataFor, author } from '@/lib/seo'
 import { projects } from '@/data/projects'
 import Preview from '@/components/Preview'
@@ -19,9 +19,11 @@ export async function generateMetadata({params}) {
 export default async function Case({params}) {
   const p=await lookup(params)
   const next = projects[(projects.indexOf(p)+1)%projects.length]
-  const [role,status,date,milestone] = details[p.slug]
+  const [role,status,date,milestone] = details[p.slug] ?? [null, p.context]
   const reading = articles.filter(a=>a.project===p.slug)
-  const sections = ['Challenge','Architecture','Design decision','Implementation','Engineering notes']
+  const sections = ['Challenge','Architecture','Design decision','Implementation']
+  const notes = renderEngineeringNotes({slug:p.slug})
+  if (notes) sections.push('Engineering notes')
   const url = origin+'/builds/'+p.slug
   const source = p.links.find(link=>link.label.startsWith('Source'))?.url
   const crumbs = [['Home',origin+'/'],['Builds',origin+'/builds'],[p.name,url]]
@@ -44,7 +46,7 @@ export default async function Case({params}) {
     <div className="work-tags">{p.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
     <div className="case-info">
       <small>{status} · {p.slug === 'scale-audit' ? '2 min' : '1 min'} read</small>
-      <p><strong>My role</strong> · {role}</p>
+      {role && <p><strong>My role</strong> · {role}</p>}
       {date && <p><strong>{date}</strong> · {milestone}</p>}
     </div>
     <Preview p={p}/>
@@ -52,7 +54,7 @@ export default async function Case({params}) {
     <h2 id="part-1">Architecture</h2><p>{p.desc}</p>
     <h2 id="part-2">Design decision</h2><p>{p.decision}</p>
     <h2 id="part-3">Implementation</h2><p>{p.highlight}</p>
-    <section id="part-4"><EngineeringNotes slug={p.slug}/></section>
+    {notes && <section id="part-4">{notes}</section>}
     <div className="work-links">{p.links.map(link=><a key={link.url} href={link.url}>{link.label} ↗</a>)}</div>
     {reading.map(a=><a className="essay-link" key={a.slug} href={'/writing/'+a.slug}>
       <small>Engineering note</small><h2>{a.title} ↗</h2>

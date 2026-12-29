@@ -11,7 +11,7 @@ async function lookup(params) {
 
 export async function generateMetadata({params}) {
   const a = await lookup(params)
-  return metadataFor('/writing/'+a.slug,a.title+' | Pradeep',a.summary,'/social/'+a.project)
+  return metadataFor('/writing/'+a.slug,a.title+' | Pradeep',a.summary,a.project ? '/social/'+a.project : undefined)
 }
 
 export default async function Article({params}) {
@@ -20,8 +20,8 @@ export default async function Article({params}) {
   const url = origin+'/writing/'+a.slug
   return <main className="wrap study writing">
     <JsonLd nodes={[author,{'@type':'TechArticle',headline:a.title,description:a.summary,
-      mainEntityOfPage:url,url,author:{'@id':author['@id']},image:origin+'/social/'+a.project,
-      about:{'@type':'SoftwareSourceCode',name:project.name,url:origin+'/builds/'+a.project}}]}/>
+      mainEntityOfPage:url,url,author:{'@id':author['@id']},image:origin+(project ? '/social/'+project.slug : '/opengraph-image'),
+      about:project && {'@type':'SoftwareSourceCode',name:project.name,url:origin+'/builds/'+a.project}}]}/>
     <a className="pill" href="/writing">← All notes</a>
     <article>
       <h1>{a.title}</h1>
@@ -32,8 +32,8 @@ export default async function Article({params}) {
         {blocks.map((block,i)=>block.code?<pre key={i}><code>{block.code}</code></pre>:<p key={i}>{block}</p>)}
       </section>)}
     </article>
-    <a className="essay-link" href={'/builds/'+a.project}>
+    {project && <a className="essay-link" href={'/builds/'+a.project}>
       <small>Related case study</small><h2>{project.name} →</h2><p>{project.tagline}</p>
-    </a>
+    </a>}
   </main>
 }
