@@ -13,7 +13,7 @@ export default function Navbar() {
   const menu = useRef(null)
   useEffect(() => {
     function track() {
-      const sections = ['work','about','contact'].filter(id =>
+      const sections = ['work','experience','about','contact'].filter(id =>
         document.getElementById(id)?.getBoundingClientRect().top <= innerHeight * .4)
       const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 4
       setActive(path !== '/' ? 'builds' : bottom ? 'contact' : sections.at(-1))
@@ -44,7 +44,7 @@ export default function Navbar() {
       <div className="nav-right">
         <button ref={menu} className="menu-toggle" aria-expanded={open} aria-controls="navigation" onClick={()=>setOpen(!open)}>{open?'Close':'Menu'}</button>
         <div id="navigation" className="nav-links" data-open={open}>
-          {['Work','Builds','About','Contact'].map(label=>{
+          {['Work','Builds','Experience','About','Contact'].map(label=>{
             const id=label.toLowerCase()
             return <a key={id} aria-current={active===id?'location':undefined} href={id==='builds'?'/builds':'/#'+id} onClick={()=>setOpen(false)}>{label}</a>
           })}

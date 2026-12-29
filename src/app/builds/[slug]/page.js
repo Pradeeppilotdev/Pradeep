@@ -1,3 +1,4 @@
+import EngineeringNotes from '@/components/EngineeringNotes'
 import { JsonLd, origin, metadataFor, author } from '@/lib/seo'
 import { projects } from '@/data/projects'
 import Preview from '@/components/Preview'
@@ -16,7 +17,7 @@ export async function generateMetadata({params}) {
 export default async function Case({params}) {
   const p=await lookup(params)
   const url = origin+'/builds/'+p.slug
-  const source = p.links.find(link=>link.label==='Source')?.url
+  const source = p.links.find(link=>link.label.startsWith('Source'))?.url
   const crumbs = [['Home',origin+'/'],['Builds',origin+'/builds'],[p.name,url]]
   return <main className="wrap study">
     <JsonLd nodes={[author,
@@ -36,6 +37,7 @@ export default async function Case({params}) {
     <h2>Architecture</h2><p>{p.desc}</p>
     <h2>Design decision</h2><p>{p.decision}</p>
     <h2>Implementation</h2><p>{p.highlight}</p>
+    <EngineeringNotes slug={p.slug}/>
     <div className="work-links">{p.links.map(link=><a key={link.url} href={link.url}>{link.label} ↗</a>)}</div>
   </main>
 }

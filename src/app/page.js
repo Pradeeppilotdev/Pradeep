@@ -1,4 +1,6 @@
 import { JsonLd, origin, author } from '@/lib/seo'
+import Metrics from '@/components/Metrics'
+import Experience from '@/components/Experience'
 import Hero from '@/components/Hero'
 import AboutSection from '@/components/AboutSection'
 import CommitSection from '@/components/CommitSection'
@@ -13,7 +15,9 @@ export default function Home() {
         {'@type':'ProfilePage',url:origin+'/',mainEntity:{'@id':author['@id']},isPartOf:{'@id':origin+'/#website'}}
       ]}/>
       <Hero />
+      <Metrics />
       <WorkSection />
+      <Experience />
       <AboutSection />
       <CommitSection />
       <ContactSection />

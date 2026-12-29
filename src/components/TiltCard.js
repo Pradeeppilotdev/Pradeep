@@ -12,7 +12,7 @@ const springValues = {
 export default function TiltCard({
   children,
   className = '',
-  rotateAmplitude = 3,
+  rotateAmplitude = 1.7,
   scaleOnHover = 1.006,
   style
 }) {

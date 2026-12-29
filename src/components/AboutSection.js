@@ -13,12 +13,8 @@ export default function AboutSection() {
       <h2 className="section-label"><ShinyText text="About" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></h2>
       <div className="about about-with-card">
         <div className="about-copy">
-          <p>
-            I&apos;m Chandrapradeep. I learn by building things that answer questions I&apos;m curious about. How much would you have to change an assumption before a conclusion flips? That question became Breakpoint, an AI app that lets you change the assumptions and watch the numbers update.
-          </p>
-          <p>
-            I also build tools for developers, experiment with connected hardware and write smart contracts. I keep going to hackathons because I love meeting other developers and seeing how they approach the same problem.
-          </p>
+          <p>I’m Pradeep, a software engineer based in India. Most days I’m working on AI apps or developer tools. Some days I’m wiring an ESP32 to a ledger to see if a physical checkpoint can trigger a payment.</p>
+          <p>I like hackathons because I get to try unfamiliar tools with people I’ve just met. Lately I’ve been thinking about AI agents, the infrastructure behind them and what breaks when more people start using a system.</p>
         </div>
         <div className="about-card">
           <Nearby profile
