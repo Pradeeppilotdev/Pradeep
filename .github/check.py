@@ -35,6 +35,24 @@ with sync_playwright() as pw:
   t.locator('.hero-actions a').first.click()
   t.wait_for_timeout(1450)
   snap('projects')
+  if w==1440:
+   t.locator('.film').first.hover()
+   t.locator('.film video.playing').wait_for(timeout=4000)
+   print('HOVER verified')
+   before=t.evaluate('scrollY')
+   t.mouse.wheel(0,300)
+   t.wait_for_timeout(750)
+   assert t.evaluate('scrollY') > before
+   t.locator('.film').first.scroll_into_view_if_needed()
+   print('SCROLL verified')
+  if w==390:
+   t.emulate_media(reduced_motion='reduce')
+   t.reload(wait_until='domcontentloaded')
+   t.wait_for_timeout(750)
+   assert 'lenis' not in t.locator('html').get_attribute('class')
+   assert t.locator('.metrics strong').first.inner_text()!='0'
+   print('REDUCED motion verified')
+   t.emulate_media(reduced_motion='no-preference')
   if w in [1440,390]:
    t.locator('.film').first.click()
    t.locator('dialog[open] button').first.click()
