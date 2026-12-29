@@ -32,13 +32,12 @@ export default function Preview({p, featured = false}) {
   const video = p.walkthrough || p.media?.video
   if (p.command) return <button className="project-preview command-preview" onClick={()=>setRun(run+1)} aria-label={total.count + " npm downloads through " + total.through + ". Replay Scale Audit sample"}>
     <span className="npm-total" title={'Through ' + total.through}><b>{total.count.toLocaleString('en-US')}</b> npm downloads</span>
-    
     <code key={run}>$ {p.command}</code>
     <samp key={'result'+run}><span>− await findUnique(id) in loop</span><br/>+ findMany(ids) · batch read<br/><small>Replay example ↻</small></samp>
   </button>
   if (featured && p.slug === 'base-deployer') return (
     <a className="project-preview devices" href="/builds/base-deployer" aria-label="Explore Base Deployer screenshots">
-      {[0, 3].map(i => <img key={i} {...images[p.media.images[i]]} sizes="145px" alt="" loading="lazy"/>)}
+      {[1, 4].map(i => <img key={i} src={`/base-card-${i}.webp`} alt="" loading="lazy"/>)}
       <span>50+ users</span>
     </a>
   )
