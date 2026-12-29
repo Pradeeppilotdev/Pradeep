@@ -1,13 +1,17 @@
-name: Portfolio browser checks
+name: Portfolio Lighthouse comparison
 on:
   push:
     branches: [qa/portfolio-depth]
 permissions:
   contents: read
 jobs:
-  browser:
+  audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [mobile, desktop]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -15,13 +19,31 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: 22
-      - run: npm ci --no-audit --no-fund
-      - run: npm run build
-      - run: pip install playwright==1.58.0
-      - run: python .github/check.py
+      - run: |
+          mkdir results
+          npm install --prefix /tmp/lh lighthouse@13.9.1 playwright-core@1.58.0 --no-audit --no-fund
+          cp .github/live.cjs /tmp/lh/
+          node /tmp/lh/live.cjs ${{ matrix.device }}
+      - run: |
+          flags=""
+          if [[ "${{ matrix.device }}" == desktop ]]; then flags="--preset=desktop"; fi
+          for i in 1 2 3; do
+            order="live old preview"
+            if [[ $i == 2 ]]; then order="preview old live"; fi
+            for label in $order; do
+              case "$label" in
+                live) url=https://pradeeppilot.xyz/ ;;
+                old) url=https://c1c7e0b3.pradeep-cyk.pages.dev/ ;;
+                preview) url=https://98927649.pradeep-cyk.pages.dev/ ;;
+              esac
+              echo "$label $i"
+              /tmp/lh/node_modules/.bin/lighthouse "$url" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path="results/$label$i" || continue
+              node -e 'let r=require("./results/"+process.argv[1]+".report.json");console.log(r.finalDisplayedUrl,Object.values(r.categories).map(c=>c.score),r.runtimeError)' "$label$i"
+            done
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: previews
-          path: previews/*.jpg
+          name: ${{ matrix.device }}
+          path: results/
           retention-days: 1
