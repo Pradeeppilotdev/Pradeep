@@ -71,7 +71,7 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <SmoothScroll />
           <CelestialBackground />
-            <div style={{ position: 'relative', zIndex: 1 }}>
+            <div className="site-shell" style={{ position: 'relative', zIndex: 1 }}>
               <Navbar />
               <ScrollAnimator />
               {children}

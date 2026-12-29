@@ -33,8 +33,8 @@ export default function Navbar() {
     }
   },[path])
   function switchTheme(e) {
-    const y = window.scrollY
     function applyTheme() {
+      const y = window.scrollY
       flushSync(toggleTheme)
       if (window.scrollY !== y) window.scrollTo({ top:y, behavior:'instant' })
     }

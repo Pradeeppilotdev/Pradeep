@@ -28,7 +28,7 @@ export default function ContactSection() {
           <a href="https://t.me/pradeeppilot" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M2 10.5 21 3q1.4-.6 1 1L19 20q-.2 1.5-1.6.6L11 16l7-9L8 14l-6-2q-2-.7 0-1.5"/></svg>Telegram</a>
         </div>
         <div className="footer-note">
-          <span>© 2026 Chandrapradeep.</span>
+          <span>© {new Date().getFullYear()} Chandrapradeep.</span>
         </div>
       </div>
     </div>
