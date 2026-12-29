@@ -1,82 +1,40 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { motion, useMotionValue, useSpring } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 
-const springValues = {
-  damping: 30,
-  stiffness: 100,
-  mass: 2
-}
-
-export default function TiltCard({
-  children,
-  className = '',
-  rotateAmplitude = 1.7,
-  scaleOnHover = 1.006,
-  style
-}) {
-  const ref = useRef(null)
-  const rotateX = useSpring(useMotionValue(0), springValues)
-  const rotateY = useSpring(useMotionValue(0), springValues)
-  const scale = useSpring(1, springValues)
-  const [isTouch, setIsTouch] = useState(false)
-
+export default function TiltCard({ children, className }) {
+  const card = useRef(null)
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      setIsTouch(window.matchMedia('(hover: none), (prefers-reduced-motion: reduce)').matches)
+    const el = card.current
+    const motion = matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)')
+    let frame
+    function move({clientX,clientY,pointerType}) {
+      if (!motion.matches || pointerType !== 'mouse' || frame) return
+      frame = requestAnimationFrame(() => {
+        frame = null
+        const rect = el.getBoundingClientRect()
+        const x = clientX - rect.left, y = clientY - rect.top
+        el.style.setProperty('--mx', x+'px')
+        el.style.setProperty('--my', y+'px')
+        el.style.transform = 'perspective(800px) rotateX('+((.5-y/rect.height)*3.4)+'deg) rotateY('+((x/rect.width-.5)*3.4)+'deg) scale(1.006)'
+      })
+    }
+    function reset() {
+      cancelAnimationFrame(frame)
+      frame = null
+      el.style.transform = ''
+    }
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerleave', reset)
+    window.addEventListener('tilt:reset', reset)
+    motion.addEventListener('change', reset)
+    return () => {
+      reset()
+      el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerleave', reset)
+      window.removeEventListener('tilt:reset', reset)
+      motion.removeEventListener('change', reset)
     }
   }, [])
-
-  useEffect(() => {
-    const reset = () => {
-      const apply = (v, to) => (typeof v.jump === 'function' ? v.jump(to) : v.set(to))
-      apply(rotateX, 0)
-      apply(rotateY, 0)
-      apply(scale, 1)
-    }
-    window.addEventListener('tilt:reset', reset)
-    return () => window.removeEventListener('tilt:reset', reset)
-  }, [rotateX, rotateY, scale])
-
-  const frame = useRef(0)
-  useEffect(() => () => cancelAnimationFrame(frame.current), [])
-  function handleMouse({clientX,clientY}) {
-    cancelAnimationFrame(frame.current)
-    frame.current = requestAnimationFrame(() => updateTilt({clientX,clientY}))
-  }
-  function updateTilt(e) {
-    if (!ref.current) return
-    const rect = ref.current.getBoundingClientRect()
-    ref.current.style.setProperty('--mx', (e.clientX-rect.left)+'px')
-    ref.current.style.setProperty('--my', (e.clientY-rect.top)+'px')
-    const offsetX = e.clientX - rect.left - rect.width / 2
-    const offsetY = e.clientY - rect.top - rect.height / 2
-    rotateX.set((offsetY / (rect.height / 2)) * -rotateAmplitude)
-    rotateY.set((offsetX / (rect.width / 2)) * rotateAmplitude)
-  }
-
-  function handleMouseEnter() {
-    scale.set(scaleOnHover)
-  }
-
-  function handleMouseLeave() {
-    cancelAnimationFrame(frame.current)
-    scale.set(1)
-    rotateX.set(0)
-    rotateY.set(0)
-  }
-
-  return (
-    <motion.div
-      ref={ref}
-      className={className}
-      style={{ rotateX, rotateY, scale, transformPerspective: 800, transformStyle: 'preserve-3d', ...style }}
-      onMouseMove={isTouch ? undefined : handleMouse}
-      onMouseEnter={isTouch ? undefined : handleMouseEnter}
-      onMouseLeave={isTouch ? undefined : handleMouseLeave}
-    >
-      {children}
-    </motion.div>
-  )
+  return <div ref={card} className={className}>{children}</div>
 }

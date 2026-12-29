@@ -3,7 +3,7 @@ export const author = {
   '@type': 'Person', '@id': origin+'/#pradeep',
   name: 'Chandrapradeep R', alternateName: 'Pradeep', url: origin+'/',
   jobTitle: 'Full-stack engineer',
-  sameAs: ['https://github.com/Pradeeppilotdev','https://x.com/pradeeppilot2k5']
+  sameAs: ['https://www.linkedin.com/in/chandrapradeep-r-017033291/','https://github.com/Pradeeppilotdev','https://x.com/pradeeppilot2k5']
 }
 
 export function metadataFor(path, title, description, image = '/opengraph-image') {

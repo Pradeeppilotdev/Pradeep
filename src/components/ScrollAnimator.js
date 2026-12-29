@@ -16,7 +16,7 @@ export default function ScrollAnimator() {
       }
     })
     document.querySelectorAll('.feat-card,.section-label,.about-copy,.contact').forEach(el=>observer.observe(el))
-    const buttons = [...document.querySelectorAll('.intro-links a,.theme-btn,.view-all')]
+    const buttons = [...document.querySelectorAll('.theme-btn,.view-all')]
     function move(e) {
       if (e.pointerType !== 'mouse') return
       const b=e.currentTarget, rect=b.getBoundingClientRect()

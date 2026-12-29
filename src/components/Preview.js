@@ -30,13 +30,13 @@ export default function Preview({p, featured = false}) {
     clip.play().catch(() => {})
   }
   const video = p.walkthrough || p.media?.video
-  if (p.command) return <button className="project-preview command-preview" onClick={()=>setRun(run+1)} aria-label={total.count + " npm downloads through " + total.through + ". Replay Scale Audit sample"}>
+  if (p.command) return <button className="project-preview command-preview" onClick={()=>setRun(run+1)}>
     <span className="npm-total" title={'Through ' + total.through}><b>{total.count.toLocaleString('en-US')}</b> npm downloads</span>
     <code key={run}>$ {p.command}</code>
     <samp key={'result'+run}><span>− await findUnique(id) in loop</span><br/>+ findMany(ids) · batch read<br/><small>Replay example ↻</small></samp>
   </button>
   if (featured && p.slug === 'base-deployer') return (
-    <a className="project-preview devices" href="/builds/base-deployer" aria-label="Explore Base Deployer screenshots">
+    <a className="project-preview devices" href="/builds/base-deployer" aria-label="50+ users · Explore Base Deployer screenshots">
       {[1, 4].map(i => <img key={i} src={`/base-card-${i}.webp`} alt="" loading="lazy"/>)}
       <span>50+ users</span>
     </a>
@@ -60,7 +60,7 @@ export default function Preview({p, featured = false}) {
   if (!video) return p.poster ? <img className="case-image" sizes={sizes} {...image} decoding="async" alt={p.name+' interface'}/> : null
   const stages=['Lock USDC','Verify proof','Release funds']
   return <>
-    <button className="project-preview film" onPointerEnter={playPreview} onPointerLeave={()=>teaser.current?.pause()} aria-label={'Play '+p.name+' demo'} onClick={()=>{
+    <button className="project-preview film" onPointerEnter={playPreview} onPointerLeave={()=>teaser.current?.pause()} aria-label={'▶ Play demo · '+p.name} onClick={()=>{
       teaser.current?.pause()
       modal.current.showModal()
       player.current.play().catch(()=>{})
@@ -75,7 +75,7 @@ export default function Preview({p, featured = false}) {
       <button className="pill" onClick={()=>modal.current.close()}>Close ×</button>
       <video controls playsInline ref={player} src={video} preload="none"/>
     </dialog>
-    {p.name==='ArcZK' && <button className="proof" onClick={()=>setStep((step+1)%3)} aria-label="Advance escrow simulation">
+    {p.name==='ArcZK' && <button className="proof" onClick={()=>setStep((step+1)%3)} title="Advance escrow simulation">
       <span aria-live="polite">Simulation · {step+1}/3 · {stages[step]} {step===2?'↻':'→'}</span>
       <i style={{width:(step+1)*100/3+'%'}}/>
     </button>}
