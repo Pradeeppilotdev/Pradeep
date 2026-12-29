@@ -21,26 +21,9 @@ jobs:
           node-version: 22
       - run: |
           mkdir results
-          npm install --prefix /tmp/lh lighthouse@13.9.1 playwright-core@1.58.0 --no-audit --no-fund
+          npm install --prefix /tmp/lh playwright-core@1.58.0 --no-audit --no-fund
           cp .github/live.cjs /tmp/lh/
           node /tmp/lh/live.cjs ${{ matrix.device }}
-      - run: |
-          flags=""
-          if [[ "${{ matrix.device }}" == desktop ]]; then flags="--preset=desktop"; fi
-          for i in 1 2 3; do
-            order="live old preview"
-            if [[ $i == 2 ]]; then order="preview old live"; fi
-            for label in $order; do
-              case "$label" in
-                live) url=https://pradeeppilot.xyz/ ;;
-                old) url=https://c1c7e0b3.pradeep-cyk.pages.dev/ ;;
-                preview) url=https://98927649.pradeep-cyk.pages.dev/ ;;
-              esac
-              echo "$label $i"
-              /tmp/lh/node_modules/.bin/lighthouse "$url" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path="results/$label$i" || continue
-              node -e 'let r=require("./results/"+process.argv[1]+".report.json");console.log(r.finalDisplayedUrl,Object.values(r.categories).map(c=>c.score),r.runtimeError)' "$label$i"
-            done
-          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

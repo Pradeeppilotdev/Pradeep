@@ -18,15 +18,15 @@ const {chromium}=require('playwright-core')
  await snap(path==='/'?'hero':path.split('/').pop())
  if(path==='/'){
   if(mobile){await t.locator('.menu-toggle').click();await snap('menu');await t.keyboard.press('Escape')}
-  await t.locator('.hero-actions a').first.click();await snap('work')
+  await t.locator('.hero-actions a').first().click();await snap('work')
   for(const [id,sel] of Object.entries({scale:'.command-preview',experience:'#experience',about:'#about',contact:'#contact'})){
-   await t.locator(sel).first.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await snap(id)
+   await t.locator(sel).first().evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await snap(id)
   }
   await t.locator('.theme-btn').click();await snap('light')
  }
  if(path==='/builds'){await t.locator('input[type=search]').fill('Rust');logs.push(['search',await t.locator('.work-head').allTextContents()])}
  if(path.endsWith('deployer')){await t.getByLabel('Next screenshot').click();await snap('next')}
- if(path.endsWith('audit')){await t.locator('pre').first.scrollIntoViewIfNeeded();await snap('code')}
+ if(path.endsWith('audit')){await t.locator('pre').first().scrollIntoViewIfNeeded();await snap('code')}
  }catch(e){logs.push(String(e).slice(0,200))}
  }
  require('fs').writeFileSync('results/view.txt',JSON.stringify(logs))
