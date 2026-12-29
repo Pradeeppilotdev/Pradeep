@@ -29,10 +29,10 @@ jobs:
           DEVICE: ${{ matrix.device }}
         run: |
           for i in {1..40}; do
-            curl -fsSL "$TARGET/" -o /tmp/page && grep -q "multi-agent workflows" /tmp/page && break
+            curl -fsSL "$TARGET/" -o /tmp/page && grep -q "site-shell" /tmp/page && break
             sleep 4
           done
-          grep -q "multi-agent workflows" /tmp/page
+          grep -q "site-shell" /tmp/page
           node /tmp/lh/live.cjs "$DEVICE"
           flags=""
           if [[ "$DEVICE" == desktop ]]; then flags="--preset=desktop"; fi
