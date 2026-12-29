@@ -6,7 +6,7 @@ export default function Experience() {
         <small>May 2025 – Jan 2026</small>
         <h3>AI Engineer Intern</h3>
         <strong>Global Knowledge Technologies</strong>
-        <p>I built APIs that connected internal tools to language models and used agent development kits to automate workflows across multiple agents.</p>
+        <p>I built backend services for internal LLM tools, from ingesting data to deploying APIs. I used agent development kits to coordinate tasks across multiple agents.</p>
       </article>
       <article>
         <small>Jul – Aug 2024</small>
@@ -26,7 +26,8 @@ export default function Experience() {
         <small>2nd place · Week 3</small>
         <h3>Nansen AI CLI Challenge</h3>
         <p>I built GhostNet to spot coordinated moves across wallets and send a Telegram alert when a cluster trades in sync.</p>
-        <a href="/builds/ghostnet">Explore GhostNet →</a>
+        <a href="/builds/ghostnet">Explore GhostNet →</a>{' · '}
+        <a href="https://www.linkedin.com/posts/chandrapradeep-r-017033291_buildinpublic-web3-blockchain-activity-7449889730378350594-0NqY">My results post ↗</a>
       </article>
     </div>
   </section>

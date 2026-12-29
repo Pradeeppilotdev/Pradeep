@@ -21,18 +21,14 @@ export default function Hero() {
           <span className="sep">·</span>
           <RotatingText
             texts={['Full-stack engineering', 'Applied AI', 'Developer tools', 'Web3']}
-            splitBy="words"
             rotationInterval={2400}
-            initial={{ y: '100%', opacity: 1 }}
-            exit={{ y: '-120%', opacity: 1 }}
-            transition={{ type: 'spring', damping: 28, stiffness: 260 }}
             mainClassName="meta-rotate"
           />
         </div>
         <div className="statement-row">
           <div>
-            <h1 className="statement">I build intelligent apps and <span className="accent-word">tools for developers.</span></h1>
-            <p className="subhead">Previously an AI Engineer Intern at Global Knowledge Technologies. I build tools to solve problems I run into myself.</p>
+            <h1 className="statement">I build AI apps and <span className="accent-word">developer tools.</span></h1>
+            <p className="subhead">I built multi-agent workflows as an AI Engineer Intern at Global Knowledge Technologies. My developer tool, Scale Audit, has 3,400+ npm downloads.</p>
           </div>
           <ParticleText
             className="hero-name"

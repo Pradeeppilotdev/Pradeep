@@ -100,9 +100,7 @@ export const projects = [
     desc: 'A Google ADK multi-tool agent takes a user’s startup idea, target location, and funding range, then fetches real-time cost and existing-business data for that location. Instead of a single prompt-response, this is a multi-turn agent that gathers structured inputs, pulls live market data, checks back with the user at key decision points (human-in-the-loop) rather than assuming, and compiles everything into a final feasibility report.',
     highlight: 'Multi-tool orchestration in Google ADK: gathers structured inputs, fetches real-time cost and existing-business data, holds for human-in-the-loop confirmation before finalizing assumptions, and outputs a setup-cost estimate against the user’s stated requirements.',
     tags: ['Google ADK', 'Python', 'Human-in-the-loop'],
-    links: [
-      { label: 'Source', url: 'https://github.com/Pradeeppilotdev/GroundTruth' },
-    ],
+    links: [],
   },
   {
     name: 'Countersign',

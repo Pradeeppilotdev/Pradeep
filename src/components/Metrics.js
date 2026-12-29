@@ -28,8 +28,8 @@ export default function Metrics() {
   return <div className="wrap" ref={row}>
     <div className="metrics">
       {[[count,'npm downloads','/builds/scale-audit'],[50,'Base Deployer users','/builds/base-deployer'],[projects.length,'Projects shipped','/builds'],[2,'Hackathon placements','#awards']].map(([n,label,href],i) =>
-        <a key={label} href={href} title={i === 0 ? 'Through '+through : undefined} aria-label={n+(i===1?'+ ':' ')+label}>
-          <strong>{Math.round(n * fraction).toLocaleString('en-US')}{i===1 && '+'}</strong>{label}
+        <a key={label} href={href} title={i === 0 ? 'Through '+through : undefined}>
+          <strong>{Math.round(n * fraction).toLocaleString('en-US')}{i===1 && '+'}</strong>{' '}{label}
         </a>)}
     </div>
   </div>
