@@ -25,7 +25,7 @@ jobs:
           cp .github/live.cjs /tmp/lh/
       - name: Test deployed pages
         env:
-          TARGET: https://qa-portfolio-depth.pradeep-cyk.pages.dev
+          TARGET: https://pradeeppilot.xyz
           DEVICE: ${{ matrix.device }}
         run: |
           for i in {1..40}; do
@@ -37,7 +37,7 @@ jobs:
           flags=""
           if [[ "$DEVICE" == desktop ]]; then flags="--preset=desktop"; fi
           for i in 1 2 3; do
-            for label in candidate previous; do
+            for label in live; do
               url="$TARGET/"
               if [[ "$label" == previous ]]; then url=https://98927649.pradeep-cyk.pages.dev/; fi
               /tmp/lh/node_modules/.bin/lighthouse "$url" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path="results/$label$i"
