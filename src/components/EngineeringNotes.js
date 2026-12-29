@@ -1,3 +1,4 @@
+import DownloadHistory from './DownloadHistory'
 // Kept server-side so detailed project notes never enter the homepage client bundle.
 const notes = {
   breakpoint: [
@@ -64,6 +65,7 @@ const notes = {
 
 export default function EngineeringNotes({ slug }) {
   if (slug === 'scale-audit') return <>
+    <ol className="pipeline" aria-label="Data flow">{['TypeScript source','Syntax tree','Rule checks','CI report'].map(step=><li key={step}>{step}</li>)}</ol>
     <h2>From 101 queries to two</h2>
     <p>A reviewer can easily miss a database call tucked inside a loop. Consider a page that loads 100 users and displays their posts. One query loads the users, then the loop sends another 100.</p>
     <pre>{`const users = await db.user.findMany({ take: 100 })
@@ -87,11 +89,13 @@ for (const user of users) {
     <p>A baseline suppresses existing findings so a team can focus on new ones. With <code>--fail-on high</code>, high or critical findings return exit code 2. The <a href="https://github.com/Pradeeppilotdev/Scale-audit/actions/runs/52037446234/job/160898098736">Node 22 CI job for a1aceac</a> passed the install and test steps on December 27, 2026.</p>
     <h2>How adoption developed</h2>
     <p>npm recorded 2,257 downloads in the launch month starting October 15, 624 in November and 595 from December 1–28, 2026. Repeat installs and CI runs can contribute to the total.</p>
+    <DownloadHistory/>
   </>
   const [steps, title, example, constraint] = notes[slug]
   return <>
     <ol className="pipeline" aria-label="Data flow">{steps.map(step=><li key={step}>{step}</li>)}</ol>
     <h2>{title}</h2><p>{example}</p>
     <h2>Trade-off</h2><p>{constraint}</p>
+    {slug === 'base-deployer' && <p>Open the <a href="https://base-one-tap-contract-deployer.vercel.app">app’s activity feed</a> to see recent deployments. A wallet can deploy more than once, so the feed and the user count measure different things.</p>}
   </>
 }
