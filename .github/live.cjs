@@ -14,7 +14,7 @@ const {chromium}=require('playwright-core')
  }
  for(const path of ['/','/builds','/builds/scale-audit','/builds/base-deployer','/builds/breakpoint']){
  try{
- await t.goto('https://pradeeppilot.xyz'+path,{waitUntil:'domcontentloaded'})
+ await t.goto(process.env.TARGET+path,{waitUntil:'domcontentloaded'})
  await snap(path==='/'?'hero':path.split('/').pop())
  if(path==='/'){
   if(mobile){await t.locator('.menu-toggle').click();await snap('menu');await t.keyboard.press('Escape')}
@@ -22,7 +22,9 @@ const {chromium}=require('playwright-core')
   for(const [id,sel] of Object.entries({scale:'.command-preview',experience:'#experience',about:'#about',contact:'#contact'})){
    await t.locator(sel).first().evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await snap(id)
   }
-  await t.locator('.theme-btn').click();await snap('light')
+  const btn=await t.locator('.theme-btn').boundingBox()
+  await t.mouse.click(btn.x+15,btn.y+18);await snap('light')
+  await t.locator('.theme-btn').click();await snap('dark')
  }
  if(path==='/builds'){await t.locator('input[type=search]').fill('Rust');logs.push(['search',await t.locator('.work-head').allTextContents()])}
  if(path.endsWith('deployer')){await t.getByLabel('Next screenshot').click();await snap('next')}

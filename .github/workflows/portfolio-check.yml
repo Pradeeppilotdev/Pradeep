@@ -21,9 +21,28 @@ jobs:
           node-version: 22
       - run: |
           mkdir results
-          npm install --prefix /tmp/lh playwright-core@1.58.0 --no-audit --no-fund
+          npm install --prefix /tmp/lh lighthouse@13.9.1 playwright-core@1.58.0 --no-audit --no-fund
           cp .github/live.cjs /tmp/lh/
-          node /tmp/lh/live.cjs ${{ matrix.device }}
+      - name: Test deployed pages
+        env:
+          TARGET: https://qa-portfolio-depth.pradeep-cyk.pages.dev
+          DEVICE: ${{ matrix.device }}
+        run: |
+          for i in {1..40}; do
+            curl -fsSL "$TARGET/" -o /tmp/page && grep -q "multi-agent workflows" /tmp/page && break
+            sleep 4
+          done
+          grep -q "multi-agent workflows" /tmp/page
+          node /tmp/lh/live.cjs "$DEVICE"
+          flags=""
+          if [[ "$DEVICE" == desktop ]]; then flags="--preset=desktop"; fi
+          for i in 1 2 3; do
+            for label in candidate previous; do
+              url="$TARGET/"
+              if [[ "$label" == previous ]]; then url=https://98927649.pradeep-cyk.pages.dev/; fi
+              /tmp/lh/node_modules/.bin/lighthouse "$url" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path="results/$label$i"
+            done
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
