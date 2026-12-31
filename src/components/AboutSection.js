@@ -11,8 +11,9 @@ export default function AboutSection() {
       <h2 className="section-label"><ShinyText text="About" speed={2.5} color="var(--muted)" shineColor="var(--ink)" /></h2>
       <div className="about about-with-card">
         <div className="about-copy">
-          <p>I’m Pradeep, a software engineer based in India. Most days I’m working on AI apps or developer tools. Some days I’m wiring an ESP32 to a ledger to see if a physical checkpoint can trigger a payment.</p>
-          <p>I like hackathons because I get to try unfamiliar tools with people I’ve just met. Lately I’ve been thinking about AI agents, the infrastructure behind them and what breaks when more people start using a system.</p>
+          <p>I’m based in India. Most days I’m working on AI apps or developer tools. Some days I’m wiring an ESP32 to a ledger to see if a physical checkpoint can trigger a payment.</p>
+          <p>I like hackathons because I get to try unfamiliar tools with people I’ve just met.</p>
+          <p className="now"><strong>Currently exploring</strong> AI agents, developer infrastructure and distributed systems.</p>
         </div>
         <div className="about-card">
           <Nearby profile

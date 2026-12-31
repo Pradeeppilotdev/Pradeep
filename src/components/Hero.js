@@ -28,7 +28,7 @@ export default function Hero() {
         <div className="statement-row">
           <div>
             <h1 className="statement">I build AI apps and <span className="accent-word">developer tools.</span></h1>
-            <p className="subhead">I built multi-agent workflows as an AI Engineer Intern at Global Knowledge Technologies. My developer tool, Scale Audit, has 3,400+ npm downloads.</p>
+            <p className="subhead">I’m Pradeep. As an AI Engineer Intern at Global Knowledge Technologies, I built multi-agent workflows. I also ship open-source tools and compete in hackathons.</p>
           </div>
           <ParticleText
             className="hero-name"

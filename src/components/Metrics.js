@@ -29,7 +29,8 @@ export default function Metrics() {
     <div className="metrics">
       {[[count,'npm downloads','/builds/scale-audit'],[50,'Base Deployer users','/builds/base-deployer'],[projects.length,'Projects shipped','/builds'],[2,'Hackathon placements','#awards']].map(([n,label,href],i) =>
         <a key={label} href={href} title={i === 0 ? 'Through '+through : undefined}>
-          <strong>{Math.round(n * fraction).toLocaleString('en-US')}{i===1 && '+'}</strong>{' '}{label}
+          <strong>{Math.round(n * fraction).toLocaleString('en-US')}{i===1 && '+'}</strong>{' '}<span className="long-label">{label}</span>
+          <span className="short-label">{['npm downloads','Deployer users','Projects','Placements'][i]}</span>
         </a>)}
     </div>
   </div>

@@ -1,4 +1,5 @@
 'use client'
+import PriceSlider from './PriceSlider'
 
 import TiltCard from '@/components/TiltCard'
 import Preview from './Preview'
@@ -48,7 +49,8 @@ export default function ProjectCard({ p }) {
       </h3>
       <p className="work-tagline">{p.tagline}</p>
       <p className="work-desc">{p.desc}</p>
-      <details><summary>Technical details</summary><p className="work-highlight">{p.highlight}</p></details>
+      <details><summary>{p.slug === 'breakpoint' ? 'Try the slider' : 'Technical details'}</summary>
+        {p.slug === 'breakpoint' && <PriceSlider/>}<p className="work-highlight">{p.highlight}</p></details>
       <div className="work-tags">
         {p.tags.map(tag => <span key={tag}>{tag}</span>)}
       </div>
