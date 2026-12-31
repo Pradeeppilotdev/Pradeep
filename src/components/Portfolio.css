@@ -20,8 +20,12 @@
   .feat-grid .feat-card .work-tags{margin-top:0}
   .feat-grid .feat-card .work-links{align-self:end}
 }
-.command-preview.project-preview{cursor:auto;gap:3px;min-height:166px}
-.command-preview code{max-width:100%;font-size:clamp(10px,1vw,15px)}
+.command-preview.project-preview{cursor:auto;gap:3px;min-height:max-content}
+@media(max-width:540px){
+  .study .command-preview{aspect-ratio:auto;min-height:166px;padding:16px}
+  .study .command-preview small{color:#b4c0cf;font:12px/1.5 var(--font-mono)}
+}
+.command-preview code{max-width:100%;font-size:clamp(12px,1vw,15px)}
 .terminal-actions{display:flex;justify-content:space-between;width:100%;gap:4px}
 .terminal-actions button,.snippet button{font:12px var(--font-mono);color:#d1ddda;cursor:pointer;min-height:40px}
 .terminal-actions button:hover,.snippet button:hover{color:#90e9ac}
@@ -67,7 +71,6 @@
 @media(max-width:370px){
   .metrics .short-label{display:block}
   .metrics .long-label{display:none}
-  .terminal-actions button{font-size:11px}
 }
 /* Finish the reading bar at the end of the article, before related links. */
 @supports (timeline-scope: --note) and (animation-timeline: view()){
@@ -79,6 +82,6 @@
 }
 @media(max-width:1100px){
   .feat-card .command-preview{padding:9px;gap:2px}
-  .feat-card .command-preview samp{font-size:11px}
+  .feat-card .command-preview samp{font-size:12px}
 }
 .price-example p{font:14px/1.55 var(--font-body);color:var(--muted);margin-bottom:12px}
