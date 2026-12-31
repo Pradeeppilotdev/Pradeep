@@ -72,7 +72,9 @@ export default function RootLayout({ children }) {
           <SmoothScroll />
           <CelestialBackground />
             <div className="site-shell" style={{ position: 'relative', zIndex: 1 }}>
+              <a className="skip-link" href="#content">Skip to content</a>
               <Navbar />
+              <div id="content" tabIndex={-1} />
               <ScrollAnimator />
               {children}
             </div>
