@@ -154,7 +154,7 @@ jobs:
           JS
       - name: Test deployed pages
         env:
-          TARGET: https://832f8499.pradeep-cyk.pages.dev
+          TARGET: https://pradeeppilot.xyz
           DEVICE: ${{ matrix.device }}
         run: |
           set -o pipefail
