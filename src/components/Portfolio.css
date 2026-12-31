@@ -82,6 +82,10 @@
 }
 @media(max-width:1100px){
   .feat-card .command-preview{padding:9px;gap:2px}
+  .feat-card .command-preview.project-preview{min-height:166px}
   .feat-card .command-preview samp{font-size:12px}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .feat-card .command-preview{aspect-ratio:auto}
 }
 .price-example p{font:14px/1.55 var(--font-body);color:var(--muted);margin-bottom:12px}
