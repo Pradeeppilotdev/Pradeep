@@ -31,14 +31,14 @@ function AuditTerminal({ project, featured, total }) {
   },[total.count])
   return <div ref={panel} className="project-preview command-preview audit-shell">
     <div className="audit-bar"><i aria-hidden="true"/>scale-audit
-      <a aria-label="npm package for Scale Audit" href="https://www.npmjs.com/package/@pradeeppilot/scale-audit" target="_blank" rel="noopener">npm ↗</a>
+      <a aria-label="npm ↗ · Scale Audit package" href="https://www.npmjs.com/package/@pradeeppilot/scale-audit" target="_blank" rel="noopener">npm ↗</a>
     </div>
     <div className="audit-data">
       <div title={'Through '+total.through}><strong aria-hidden="true">{(number??total.count).toLocaleString('en-US')}</strong><span className="sr-only">{total.count} </span>Total downloads</div>
-      <figure><svg viewBox="0 0 108 42" aria-hidden="true"><polygon points={'0,42 '+plot+' 108,42'} opacity=".1" fill="currentColor"/><polyline points={plot} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg><figcaption>Weekly · Oct–Dec ’26</figcaption></figure>
+      <figure><svg viewBox="0 0 108 42" aria-hidden="true"><polygon points={'0,42 '+plot+' 108,42'} opacity=".1" fill="currentColor"/><polyline points={plot} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/></svg><figcaption title="Weekly npm downloads, Oct 15 – Dec 23, 2026"><span className="sr-only">Weekly downloads </span>Oct–Dec ’26</figcaption></figure>
     </div>
     {!featured && <small>Since Oct 15, 2026 · through {total.through} UTC</small>}
-    <div className="audit-line"><code>$ {project.command}</code>
+    <div className="audit-line"><code>$ npx <wbr/>{project.command.replace(/^npx /,'')}</code>
       <CopyButton text={project.command} label={<><span className="sr-only">Copy command</span><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></>}/>
     </div>
     <samp>✓ N+1 detected <em>101 → 2 queries</em></samp>
