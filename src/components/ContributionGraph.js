@@ -115,10 +115,13 @@ export default function ContributionGraph() {
   useEffect(() => {
     const dismiss = () => setTip(null)
     // Capture scroll events from the horizontal grid as well as the page.
+    // A wheel gesture may be consumed or delayed by smooth scrolling.
+    window.addEventListener('wheel', dismiss, { capture: true, passive: true })
     window.addEventListener('scroll', dismiss, true)
     window.addEventListener('blur', dismiss)
     window.addEventListener('resize', dismiss)
     return () => {
+      window.removeEventListener('wheel', dismiss, true)
       window.removeEventListener('scroll', dismiss, true)
       window.removeEventListener('blur', dismiss)
       window.removeEventListener('resize', dismiss)
