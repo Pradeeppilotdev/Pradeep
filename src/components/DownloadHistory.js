@@ -1,4 +1,4 @@
-const weeks = [
+export const weeks = [
   ['Oct 15', 1105], ['Oct 22', 936], ['Oct 29', 297], ['Nov 5', 62],
   ['Nov 12', 48], ['Nov 19', 379], ['Nov 26', 60], ['Dec 3', 269],
   ['Dec 10', 209], ['Dec 17', 56]
