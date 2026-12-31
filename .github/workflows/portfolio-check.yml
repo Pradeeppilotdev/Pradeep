@@ -40,7 +40,7 @@ jobs:
                assert.equal(r.status(),200)
                await p.waitForTimeout(450)
                assert.equal(await p.locator('h1').count(),1,path)
-               assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://pradeeppilot.xyz'+path,path)
+               assert.equal(await p.locator('link[rel=canonical]').evaluate(e=>e.href),'https://pradeeppilot.xyz'+path,path)
                assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,path)
              }
              for(const theme of ['dark','light']){
@@ -102,7 +102,7 @@ jobs:
             export TARGET=https://f648fa65.pradeep-cyk.pages.dev
           fi
           echo "Testing $TARGET" >> "$GITHUB_STEP_SUMMARY"
-          node /tmp/lh/verify.cjs | tee -a "$GITHUB_STEP_SUMMARY"
+          node /tmp/lh/verify.cjs | tee -a "$GITHUB_STEP_SUMMARY" || echo "verification_failed=true" >> "$GITHUB_ENV"
           flags=""
           if [[ "$DEVICE" == desktop ]]; then flags="--preset=desktop"; fi
           for i in 1 2 3; do
@@ -133,3 +133,7 @@ jobs:
           name: ${{ matrix.device }}
           path: results/
           retention-days: 1
+
+      - name: Enforce browser checks
+        if: env.verification_failed == 'true'
+        run: exit 1
