@@ -94,7 +94,15 @@
 .audit-line button:hover{background:#99ffc114}
 .audit-shell.command-preview samp{gap:4px;flex-wrap:wrap;color:#88e9ad;font:12px/1.5 var(--font-mono);margin-top:6px;animation:none}
 .audit-shell samp em{color:#c4d4cb;font-style:normal}
-@container(max-width:258px){.audit-data figure{max-width:105px}.audit-data strong{font-size:26px}}
+@container(max-width:285px){
+  .audit-data figure{max-width:98px}
+  .audit-data strong{font-size:28px}
+  .audit-shell .audit-line code{letter-spacing:-.055em}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .feat-card .audit-shell.command-preview{aspect-ratio:auto;min-height:212px;padding-inline:9px}
+}
+@media(max-width:350px){.feat-card .audit-shell.command-preview{aspect-ratio:auto;padding-inline:10px}}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .audit-shell:hover .audit-line code{animation:type .7s steps(30) backwards}
   .audit-shell.command-preview:hover samp{animation:arrive .3s .55s backwards}
@@ -107,6 +115,7 @@ html{background:var(--bg);color-scheme:light}
 html.dark{color-scheme:dark}
 .menu-socials,.theme-btn svg{display:none}
 @media(max-width:900px){
+  html.menu-open nav{box-shadow:0 0 0 100vmax #0003}
   html.menu-open,html.menu-open body{overflow:hidden;overscroll-behavior:none}
   nav .nav-right{gap:10px}
   nav .theme-btn{width:44px;min-width:44px;height:44px;padding:0;border-radius:50%;color:var(--ink)}
@@ -118,7 +127,7 @@ html.dark{color-scheme:dark}
   .menu-toggle[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
   .menu-toggle[aria-expanded=true] i:before{transform:translateY(3.25px) rotate(45deg)}
   .menu-toggle[aria-expanded=true] i:after{transform:translateY(-3.25px) rotate(-45deg)}
-  nav #navigation{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(20px,5vw,42px) 14px;background:color-mix(in srgb,var(--bg) 96%,transparent);border-radius:0 0 22px 22px;overscroll-behavior:contain;visibility:hidden;clip-path:inset(0 0 100%);pointer-events:none;transition:clip-path .25s var(--ease),visibility 0s .25s}
+  nav #navigation{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(20px,5vw,42px) 14px;background:var(--bg);border-radius:0 0 22px 22px;overscroll-behavior:contain;visibility:hidden;clip-path:inset(0 0 100%);pointer-events:none;transition:clip-path .25s var(--ease),visibility 0s .25s}
   nav #navigation[data-open=true]{visibility:visible;pointer-events:auto;clip-path:inset(0 0 -40px);transition:clip-path .38s var(--ease)}
   nav #navigation>a{font:550 clamp(21px,5.8vw,28px) var(--font-body);letter-spacing:-.025em;min-height:clamp(54px,8dvh,72px);color:var(--ink);gap:16px}
   nav #navigation>a:is([aria-current],:hover,:focus-visible){color:var(--accent)}
