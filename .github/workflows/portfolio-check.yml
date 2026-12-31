@@ -22,24 +22,93 @@ jobs:
       - run: |
           mkdir results
           npm install --prefix /tmp/lh lighthouse@13.9.1 playwright-core@1.58.0 --no-audit --no-fund
-          cp .github/live.cjs /tmp/lh/
+          cat > /tmp/lh/verify.cjs <<'JS'
+          const { chromium } = require('playwright-core')
+          const assert = require('node:assert/strict')
+          ;(async()=>{
+           const browser = await chromium.launch({channel:'chrome'})
+           try {
+             const mobile = process.env.DEVICE === 'mobile'
+             const url = process.env.TARGET
+             const pages = await browser.newContext({isMobile:mobile,hasTouch:mobile,viewport:{width:mobile?390:1440,height:mobile?844:900}})
+             const p = await pages.newPage()
+             const errors = []
+             p.on('pageerror',e=>errors.push(e.message))
+             p.setDefaultTimeout(10000)
+             const open = async path=>{
+               const r=await p.goto(url+path,{waitUntil:'domcontentloaded'})
+               assert.equal(r.status(),200)
+               await p.waitForTimeout(450)
+               assert.equal(await p.locator('h1').count(),1,path)
+               assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://pradeeppilot.xyz'+path,path)
+               assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,path)
+             }
+             for(const theme of ['dark','light']){
+               await open('/')
+               if(theme==='light') await p.locator('.theme-btn').click()
+               await p.waitForTimeout(850)
+               assert.equal(await p.locator('html').evaluate(e=>e.classList.contains('dark')),theme==='dark')
+               await p.getByText('Try the slider',{exact:true}).click()
+               const slider=p.locator('.feat-card input[type=range]')
+               await slider.press('ArrowRight')
+               await slider.press('ArrowRight')
+               assert.match(await p.locator('.feat-card output').innerText(),/Tie/)
+               await p.getByText('Try the slider',{exact:true}).click()
+               await p.locator('#commits').scrollIntoViewIfNeeded()
+               await p.locator('.activity-stats').waitFor()
+               const cell=p.locator('.cg-cell').nth(310)
+               if(mobile)await cell.tap()
+               else {await cell.hover(); await p.locator('.cg-tip').waitFor(); await p.mouse.wheel(0,220)}
+               await p.waitForTimeout(600)
+               assert.equal(await p.locator('.cg-tip').count(),0)
+               await open('/builds')
+               await p.getByRole('button',{name:'AI',exact:true}).click()
+               assert.equal(await p.getByRole('button',{name:'AI',exact:true}).getAttribute('aria-pressed'),'true')
+               await open('/builds/base-deployer')
+               await p.getByText('Enlarge ⤢').click()
+               await p.getByLabel('Next enlarged screenshot').click()
+               await p.locator('dialog[open] img').evaluate(i=>i.decode())
+               await p.keyboard.press('Escape')
+               await open('/writing/finding-n-plus-one')
+               assert.equal(await p.locator('.snippet').count(),2)
+               await p.locator('.note-links a').first().click()
+               await p.waitForURL('**/writing/shipping-a-cli')
+               console.log('PASS',theme,'slider, graph, filters, gallery, writing')
+             }
+             const xml=await (await pages.request.get(url+'/sitemap.xml')).text()
+             const paths=Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g),m=>new URL(m[1]).pathname)
+             assert.equal(new Set(paths).size,19)
+             await p.emulateMedia({reducedMotion:'reduce'})
+             await p.setViewportSize({width:mobile?320:920,height:800})
+             for(const path of paths) await open(path)
+             assert.deepEqual(errors,[])
+             console.log('PASS all 19 pages, canonical URLs, headings and overflow')
+           } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          JS
       - name: Test deployed pages
         env:
           TARGET: https://pradeeppilot.xyz
+          COMPARE: ${{ startsWith(github.event.head_commit.message, 'Audit portfolio-polish preview') }}
           DEVICE: ${{ matrix.device }}
         run: |
+          set -o pipefail
           for i in {1..40}; do
             curl -fsSL "$TARGET/" -o /tmp/page && grep -q "site-shell" /tmp/page && break
             sleep 4
           done
           grep -q "site-shell" /tmp/page
-          node /tmp/lh/live.cjs "$DEVICE"
+          if [[ "$GITHUB_RUN_ATTEMPT" == 1 && "$COMPARE" == true ]]; then
+            export TARGET=https://f648fa65.pradeep-cyk.pages.dev
+          fi
+          echo "Testing $TARGET" >> "$GITHUB_STEP_SUMMARY"
+          node /tmp/lh/verify.cjs | tee -a "$GITHUB_STEP_SUMMARY"
           flags=""
           if [[ "$DEVICE" == desktop ]]; then flags="--preset=desktop"; fi
           for i in 1 2 3; do
             for label in live; do
               url="$TARGET/"
-              if [[ "$label" == previous ]]; then url=https://98927649.pradeep-cyk.pages.dev/; fi
+
               /tmp/lh/node_modules/.bin/lighthouse "$url" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path="results/$label$i"
             done
           done
@@ -49,10 +118,13 @@ jobs:
           const fs = require('fs')
           for (const file of fs.readdirSync('results').filter(f => /^live.*report\.json$/.test(f))) {
             const r = JSON.parse(fs.readFileSync('results/' + file))
+            for (const c of Object.values(r.categories)) for (const a of c.auditRefs) {
+              if (a.weight && r.audits[a.id].score != null && r.audits[a.id].score < 1 && c.id!=='performance') console.log('Miss: '+a.id)
+            }
             if (r.runtimeError) throw Error(r.runtimeError.message)
             const scores = Object.values(r.categories).map(c => Math.round(c.score * 100))
             const values = ['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index','total-byte-weight'].map(k => r.audits[k].numericValue)
-            console.log([r.configSettings.formFactor, file, r.fetchTime, r.lighthouseVersion, r.finalDisplayedUrl, ...scores, ...values].join(',') + '\n')
+            console.log('    '+[r.configSettings.formFactor, file, r.fetchTime, r.lighthouseVersion, r.finalDisplayedUrl, ...scores, ...values].join(',') + '\n')
           }
           JS
       - uses: actions/upload-artifact@v4
