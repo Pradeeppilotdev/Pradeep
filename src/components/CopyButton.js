@@ -15,5 +15,5 @@ export default function CopyButton({text, label='Copy code'}) {
     clearTimeout(timer.current)
     timer.current = setTimeout(()=>setStatus(''),2000)
   }
-  return <button type="button" onClick={copy} aria-live="polite">{status || label}</button>
+  return <button type="button" onClick={copy} aria-live="polite">{status && typeof label !== 'string' ? <><span className="sr-only">{status}</span><b aria-hidden="true">{status==='Copied ✓'?'✓':'!'}</b></> : status || label}</button>
 }
