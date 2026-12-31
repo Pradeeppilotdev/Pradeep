@@ -28,7 +28,6 @@ function loadActivity() {
 export default function ContributionGraph() {
   const { theme } = useTheme()
   const ref = useRef(null)
-  const tipRef = useRef(null)
   const [weeks, setWeeks] = useState(null)
   const [total, setTotal] = useState(0)
   const [tip, setTip] = useState(null)
@@ -113,6 +112,19 @@ export default function ContributionGraph() {
     }
   }, [r, g, b])
 
+  useEffect(() => {
+    const dismiss = () => setTip(null)
+    // Capture scroll events from the horizontal grid as well as the page.
+    window.addEventListener('scroll', dismiss, true)
+    window.addEventListener('blur', dismiss)
+    window.addEventListener('resize', dismiss)
+    return () => {
+      window.removeEventListener('scroll', dismiss, true)
+      window.removeEventListener('blur', dismiss)
+      window.removeEventListener('resize', dismiss)
+    }
+  }, [])
+
   if (!weeks) return <div className="cg" ref={ref} ><a href="https://github.com/Pradeeppilotdev">View activity on GitHub ↗</a></div>
 
   function showTip(cell, e) {
@@ -136,10 +148,14 @@ export default function ContributionGraph() {
                 className="cg-cell"
                 key={di}
                 style={{ background: cell.bg, '--delay': (wi*8+di*24)+'ms' }}
-                onPointerDown={e=>showTip(cell,e)}
-                onMouseEnter={e => showTip(cell, e)}
-                onMouseMove={e => showTip(cell, e)}
-                onMouseLeave={hideTip}
+                onPointerDown={e => showTip(cell, e)}
+                onPointerMove={e => {
+                  if (e.pointerType === 'mouse' && !e.buttons) showTip(cell, e)
+                }}
+                onPointerUp={hideTip}
+                onPointerCancel={hideTip}
+                onPointerLeave={hideTip}
+                onLostPointerCapture={hideTip}
               />
             ))}
           </div>
@@ -152,10 +168,9 @@ export default function ContributionGraph() {
           return (
             <div
               className="cg-tip"
-              ref={tipRef}
               style={{
-                left: `${Math.min(tip.x + 14, window.innerWidth - 170)}px`,
-                top: `${tip.y - 10}px`,
+                left: `${Math.max(8, Math.min(tip.x + 14, window.innerWidth - 170))}px`,
+                top: `${tip.y < 120 ? tip.y + 78 : tip.y - 16}px`,
               }}
             >
               <span className="cg-tip-date">{tip.date}</span>

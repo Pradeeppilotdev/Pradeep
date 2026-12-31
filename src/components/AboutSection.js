@@ -3,10 +3,8 @@
 import ShinyText from '@/components/ShinyText'
 import Nearby from './Nearby'
 import images from '@/data/images.json'
-import { useRouter } from 'next/navigation'
 
 export default function AboutSection() {
-  const router = useRouter()
 
   return (
     <div className="wrap" id="about">
@@ -20,15 +18,7 @@ export default function AboutSection() {
           <Nearby profile
             name="Pradeeppilot"
             title="Full-Stack Engineer"
-            handle="pradeeppilot"
-            status="Open to engineering roles"
-            contactText="Hire me"
             avatarUrl={images['/rope-logo-round.png'].src}
-            showUserInfo={false}
-            enableTilt={true}
-            enableMobileTilt={false}
-            behindGlowEnabled={true}
-            onContactClick={() => router.push('/#contact')}
           />
         </div>
       </div>
