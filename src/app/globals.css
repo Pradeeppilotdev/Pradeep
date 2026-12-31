@@ -211,7 +211,7 @@ nav .inner{ display:flex; align-items:center; justify-content:space-between; }
 }
 .cg.is-in .cg-col{ opacity:1; transform:none; }
 .cg-cell{ width:11px; height:11px; border-radius:2px; flex-shrink:0; transition:transform .15s ease; position:relative; }
-.cg-cell:hover{ transform:scale(1.35); }
+@media (hover:hover) and (pointer:fine){ .cg-cell:hover{ transform:scale(1.35); } }
 
 .cg-tip{
   position:fixed; z-index:50; pointer-events:none; transform:translateY(-100%);
@@ -466,11 +466,6 @@ html.dark .project-logo[src*="basedeployer"]{ filter:invert(0); }
 }
 .about-copy{ min-width:0; }
 .about-card{ position:relative; min-width:0; justify-self:end; margin-right:8%; }
-@media (pointer: coarse){
-  .about-card{ display:none; }
-  .about-with-card{ grid-template-columns:1fr; }
-  .about p{ max-width:64ch; }
-}
 @media (max-width:900px){
   .about-with-card{ grid-template-columns:1fr; gap:20px; }
   .about-card{ justify-self:center; margin-right:0; }
@@ -1039,11 +1034,8 @@ html:has(dialog[open]){overflow:hidden}
   .expanded .work-copy > :nth-child(5){animation-delay:.29s}
 }
 .meta-rotate{height:1.5em;flex-wrap:nowrap;overflow:hidden}
-.profile-slot{min-height:min(70svh,440px)}
+.profile-slot{width:min(300px,72vw);aspect-ratio:5/6}
 .activity-slot{min-height:184px}
-@media(max-width:768px){.profile-slot{min-height:0;width:min(60vw,260px);aspect-ratio:.718}}
-@media(max-width:480px){.profile-slot{width:min(62vw,240px)}}
-@media(max-width:320px){.profile-slot{width:min(64vw,220px)}}
 
 .hero-actions,.hero-actions a{display:flex;align-items:center}
 .hero-actions{margin-top:26px;gap:12px;flex-wrap:wrap}
