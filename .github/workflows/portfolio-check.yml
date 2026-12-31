@@ -43,6 +43,18 @@ jobs:
               /tmp/lh/node_modules/.bin/lighthouse "$url" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path="results/$label$i"
             done
           done
+      - name: Summarize Lighthouse runs
+        run: |
+          node <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          const fs = require('fs')
+          for (const file of fs.readdirSync('results').filter(f => /^live.*report\.json$/.test(f))) {
+            const r = JSON.parse(fs.readFileSync('results/' + file))
+            if (r.runtimeError) throw Error(r.runtimeError.message)
+            const scores = Object.values(r.categories).map(c => Math.round(c.score * 100))
+            const values = ['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index','total-byte-weight'].map(k => r.audits[k].numericValue)
+            console.log([r.configSettings.formFactor, file, r.fetchTime, r.lighthouseVersion, r.finalDisplayedUrl, ...scores, ...values].join(',') + '\n')
+          }
+          JS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
