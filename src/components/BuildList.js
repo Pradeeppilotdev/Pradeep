@@ -176,7 +176,7 @@ export default function BuildList({ items }) {
                     {p.tags.map(tag => <span key={tag}>{tag}</span>)}
                   </div>
                 )}
-                <ProjectLinks links={[{label:"Case study →",accessibleName:"Case study → "+p.name,url:"/builds/"+p.slug}, ...p.links]} />
+                <ProjectLinks links={[{label:"Case study →",accessibleName:"Case study → "+p.name,url:"/builds/"+p.slug}, ...(p.links.length || !p.media?.images?.length ? p.links : [{label:"Screenshots",url:"/builds/"+p.slug+"#screens"}])]} />
               </div>
               {expandedIndex === i && buildImages(p).length > 0 && (
                 <BuildMedia name={p.name} images={buildImages(p)} />

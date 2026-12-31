@@ -34,6 +34,7 @@ export default function Preview({p, featured = false}) {
   const video = p.walkthrough || p.media?.video
   if (p.command) return <div className="project-preview command-preview">
     <span className="npm-total" title={'Through ' + total.through}><b>{total.count.toLocaleString('en-US')}</b> npm downloads</span>
+    {!featured && <small>Since Oct 15, 2026 · through {total.through} UTC</small>}
     <code key={run}>$ {p.command}</code>
     <samp key={'result'+run}><span>− await findUnique(id) in loop</span><br/>+ findMany(ids) · batch read</samp>
     <div className="terminal-actions">
@@ -42,7 +43,7 @@ export default function Preview({p, featured = false}) {
     </div>
   </div>
   if (featured && p.slug === 'base-deployer') return (
-    <a className="project-preview devices" href="/builds/base-deployer" aria-label="50+ users · Explore Base Deployer screenshots">
+    <a className="project-preview devices" href="/builds/base-deployer" aria-label="View screens ↗ · Base Deployer · 50+ users">
       {[1, 4].map(i => <img key={i} src={`/base-card-${i}.webp`} alt="" loading="lazy"/>)}
       <span>View screens ↗</span>
     </a>
@@ -54,7 +55,7 @@ export default function Preview({p, featured = false}) {
       const next = (Math.round(el.scrollLeft / el.clientWidth) + direction + slides.length) % slides.length
       el.scrollTo({ left: next * el.clientWidth })
     }
-    return <div className="screens">
+    return <div className="screens" id="screens">
       <div ref={gallery} tabIndex={0} role="region" aria-label={p.name + ' screenshots'} onScroll={e => setStep(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
         {slides.map((src,i) => <img key={src} {...(images[src] || {src})} sizes={sizes} loading={i ? 'lazy' : 'eager'} alt={p.name+' screenshot '+(i+1)}/>)}
       </div>
@@ -80,8 +81,8 @@ export default function Preview({p, featured = false}) {
       player.current.play().catch(()=>{})
     }}>
       <img {...image} sizes={sizes} decoding="async" alt=""
-        loading={featured && !p.walkthrough ? 'lazy' : 'eager'}
-        fetchPriority={p.walkthrough ? 'high' : 'auto'}/>
+        loading={featured ? 'lazy' : 'eager'}
+        fetchPriority={featured ? 'low' : 'auto'}/>
       {featured && p.walkthrough && <video ref={teaser} aria-hidden="true" muted playsInline preload="none" src="/breakpoint-hover.mp4" onPlaying={e=>e.target.classList.add('playing')} onPause={e=>e.target.classList.remove('playing')}/>}
       <span>▶ {p.slug==='breakpoint' ? 'Watch the slider demo' : 'Play demo'}</span>
     </button>
