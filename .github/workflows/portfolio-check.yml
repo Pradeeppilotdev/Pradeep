@@ -97,12 +97,52 @@ jobs:
                await p.waitForURL('**/writing/shipping-a-cli')
                await p.waitForLoadState('load')
                await p.waitForTimeout(500)
+               await open('/')
+               const mode=async tab=>assert.equal(await tab.locator('html').evaluate(e=>e.classList.contains('dark')),theme==='dark')
+               await mode(p)
+               await p.locator('.audit-shell').scrollIntoViewIfNeeded()
+               await p.waitForTimeout(900)
+               assert.equal(await p.locator('.audit-data strong').innerText(),await p.locator('.metrics strong').first().innerText())
+               await p.getByRole('button',{name:'Copy command'}).waitFor()
+               const toggle=p.locator('.menu-toggle')
+               if(mobile){
+                 await toggle.tap()
+                 await p.waitForTimeout(500)
+                 assert.equal(await p.locator('html.menu-open').count(),1)
+                 const cdp=await pages.newCDPSession(p)
+                 for(const [type,y] of [['touchStart',345],['touchMove',245],['touchEnd',0]]) await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:y?[{x:120,y}]:[]})
+                 await p.waitForTimeout(400)
+                 assert.equal(await toggle.getAttribute('aria-expanded'),'false','swipe')
+                 await toggle.tap()
+                 await p.keyboard.press('Escape')
+                 await p.waitForTimeout(350)
+                 assert.equal(await p.locator('html.menu-open').count(),0)
+                 await toggle.tap()
+               }
+               await p.locator('nav a[href="/builds"]').click()
+               await p.waitForURL('**/builds')
+               await p.waitForTimeout(650)
+               await mode(p)
+               if(mobile)await toggle.tap()
+               await p.locator('nav a[href="/#work"]').click()
+               await p.waitForURL('**/#work')
+               await p.waitForTimeout(950)
+               await mode(p)
+               assert.equal(await p.locator('html.menu-open').count(),0)
+               console.log('PASS',theme,'npm card, navigation and saved theme',mobile?'swipe and escape':'desktop')
                console.log('PASS',theme,'slider, graph, filters, gallery, writing')
              }
              const xml=await (await pages.request.get(url+'/sitemap.xml')).text()
              assert.equal((xml.match(/<lastmod>/g)||[]).length,19)
              const paths=Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g),m=>new URL(m[1]).pathname)
              assert.equal(new Set(paths).size,19)
+             const other=await pages.newPage()
+             await other.goto(url+'/builds')
+             await other.waitForTimeout(800)
+             await other.locator('.theme-btn').click()
+             await p.locator('html.dark').waitFor({state:'attached'})
+             await other.close()
+             console.log('PASS cross-tab theme restoration')
              await p.goto('about:blank')
              await p.emulateMedia({reducedMotion:'reduce'})
              await p.setViewportSize({width:mobile?320:920,height:800})
@@ -114,7 +154,7 @@ jobs:
           JS
       - name: Test deployed pages
         env:
-          TARGET: https://pradeeppilot.xyz
+          TARGET: https://894b95d9.pradeep-cyk.pages.dev
           DEVICE: ${{ matrix.device }}
         run: |
           set -o pipefail
