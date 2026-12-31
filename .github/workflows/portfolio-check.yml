@@ -38,6 +38,12 @@ jobs:
              const open = async path=>{
                const r=await p.goto(url+path,{waitUntil:'domcontentloaded'})
                assert.equal(r.status(),200)
+               if(path==='/'){
+                 const headers=r.headers()
+                 console.log('Headers',headers['content-security-policy'],headers['strict-transport-security'],headers['x-content-type-options'])
+                 assert.match(headers['content-security-policy']||'',/base-uri/)
+                 if(url==='https://pradeeppilot.xyz')assert.match(headers['strict-transport-security']||'',/max-age=[1-9]/)
+               }
                await p.waitForTimeout(450)
                assert.equal(await p.locator('h1').count(),1,path)
                assert.equal(await p.locator('link[rel=canonical]').evaluate(e=>e.href),'https://pradeeppilot.xyz'+path,path)
@@ -45,9 +51,17 @@ jobs:
              }
              for(const theme of ['dark','light']){
                await open('/')
+               await p.keyboard.press('Tab')
+               assert.equal(await p.locator('.skip-link:focus').count(),1)
+               await p.keyboard.press('Enter')
+               await p.locator('#content:focus').waitFor({state:'attached',timeout:2500})
                if(theme==='light') await p.locator('.theme-btn').click()
                await p.waitForTimeout(850)
                assert.equal(await p.locator('html').evaluate(e=>e.classList.contains('dark')),theme==='dark')
+               await p.getByRole('link',{name:/^View screens/}).waitFor()
+               const boxes=await p.locator('.hero-actions a').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()))
+               assert.ok(boxes.length===3 && boxes.every(b=>b.height>=44))
+               assert.equal(boxes[2].top>boxes[0].top,mobile)
                await p.getByText('Try the slider',{exact:true}).click()
                const slider=p.locator('.feat-card input[type=range]')
                await slider.press('ArrowRight')
@@ -64,6 +78,10 @@ jobs:
                await open('/builds')
                await p.getByRole('button',{name:'AI',exact:true}).click()
                assert.equal(await p.getByRole('button',{name:'AI',exact:true}).getAttribute('aria-pressed'),'true')
+               await open('/builds/groundtruth')
+               assert.equal(await p.locator('#screens img').count(),5)
+               await open('/builds/scale-audit')
+               await p.locator('.command-preview small').waitFor()
                await open('/builds/base-deployer')
                await p.getByText('Enlarge ⤢').click()
                await p.getByLabel('Next enlarged screenshot').click()
@@ -76,6 +94,7 @@ jobs:
                console.log('PASS',theme,'slider, graph, filters, gallery, writing')
              }
              const xml=await (await pages.request.get(url+'/sitemap.xml')).text()
+             assert.equal((xml.match(/<lastmod>/g)||[]).length,19)
              const paths=Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g),m=>new URL(m[1]).pathname)
              assert.equal(new Set(paths).size,19)
              await p.emulateMedia({reducedMotion:'reduce'})
@@ -88,8 +107,7 @@ jobs:
           JS
       - name: Test deployed pages
         env:
-          TARGET: https://pradeeppilot.xyz
-          COMPARE: ${{ startsWith(github.event.head_commit.message, 'Audit portfolio-polish preview') }}
+          TARGET: https://portfolio-accessibility.pradeep-cyk.pages.dev
           DEVICE: ${{ matrix.device }}
         run: |
           set -o pipefail
@@ -98,9 +116,6 @@ jobs:
             sleep 4
           done
           grep -q "site-shell" /tmp/page
-          if [[ "$GITHUB_RUN_ATTEMPT" == 1 && "$COMPARE" == true ]]; then
-            export TARGET=https://f648fa65.pradeep-cyk.pages.dev
-          fi
           echo "Testing $TARGET" >> "$GITHUB_STEP_SUMMARY"
           node /tmp/lh/verify.cjs | tee -a "$GITHUB_STEP_SUMMARY" || echo "verification_failed=true" >> "$GITHUB_ENV"
           flags=""
@@ -112,6 +127,10 @@ jobs:
               /tmp/lh/node_modules/.bin/lighthouse "$url" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path="results/$label$i"
             done
           done
+          if [[ "$TARGET" == https://pradeeppilot.xyz ]]; then
+            npm install --prefix /tmp/old lighthouse@12 --no-audit --no-fund
+            /tmp/old/node_modules/.bin/lighthouse "$TARGET/" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path=results/liveOld
+          fi
       - name: Summarize Lighthouse runs
         run: |
           node <<'JS' >> "$GITHUB_STEP_SUMMARY"
@@ -119,7 +138,7 @@ jobs:
           for (const file of fs.readdirSync('results').filter(f => /^live.*report\.json$/.test(f))) {
             const r = JSON.parse(fs.readFileSync('results/' + file))
             for (const c of Object.values(r.categories)) for (const a of c.auditRefs) {
-              if (a.weight && r.audits[a.id].score != null && r.audits[a.id].score < 1 && c.id!=='performance') console.log('Miss: '+a.id)
+              if (a.weight && r.audits[a.id].score != null && r.audits[a.id].score < 1 && c.id!=='performance') console.log('Miss: '+a.id+' '+JSON.stringify(r.audits[a.id].details?.items||[]).slice(0,250))
             }
             if (r.runtimeError) throw Error(r.runtimeError.message)
             const scores = Object.values(r.categories).map(c => Math.round(c.score * 100))
