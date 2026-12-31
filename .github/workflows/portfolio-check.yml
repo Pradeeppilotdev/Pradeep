@@ -107,7 +107,7 @@ jobs:
           JS
       - name: Test deployed pages
         env:
-          TARGET: https://portfolio-accessibility.pradeep-cyk.pages.dev
+          TARGET: https://cbc36d8c.pradeep-cyk.pages.dev
           DEVICE: ${{ matrix.device }}
         run: |
           set -o pipefail
