@@ -41,7 +41,7 @@ jobs:
                await p.waitForTimeout(450)
                assert.equal(await p.locator('h1').count(),1,path)
                assert.equal(await p.locator('link[rel=canonical]').evaluate(e=>e.href),'https://pradeeppilot.xyz'+path,path)
-               assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0,path)
+               assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth),0,path)
              }
              for(const theme of ['dark','light']){
                await open('/')
