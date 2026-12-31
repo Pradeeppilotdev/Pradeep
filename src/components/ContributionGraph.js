@@ -29,7 +29,7 @@ export default function ContributionGraph() {
   const { theme } = useTheme()
   const ref = useRef(null)
   const [weeks, setWeeks] = useState(null)
-  const [total, setTotal] = useState(0)
+  const [stats, setStats] = useState(null)
   const [tip, setTip] = useState(null)
   const accent = ACCENT[theme] || ACCENT.dark
   const [r, g, b] = hexToRgb(accent)
@@ -44,7 +44,10 @@ export default function ContributionGraph() {
       start.setDate(start.getDate() - (WEEKS - 1) * DAYS)
       start.setDate(start.getDate() - start.getDay())
 
-      let sum = 0
+      let sum = 0, recent = 0, streak = 0
+      const cutoff = new Date(today)
+      cutoff.setDate(today.getDate() - 29)
+      const months = new Map()
       for (let w = 0; w < WEEKS; w++) {
         const col = []
         for (let d = 0; d < DAYS; d++) {
@@ -53,8 +56,15 @@ export default function ContributionGraph() {
           const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(
             date.getDate()
           ).padStart(2, '0')}`
-          const val = countMap.get(key) || 0
-          sum += val
+          const val = date <= today ? countMap.get(key) || 0 : 0
+          if (date <= today) {
+            sum += val
+            if (date >= cutoff) recent += val
+            if (val) streak++
+            else if (date.toDateString() !== today.toDateString()) streak = 0
+            const month = key.slice(0, 7)
+            months.set(month, (months.get(month) || 0) + val)
+          }
           const alpha = val === 0 ? 0 : LEVELS[Math.min(val, 4) - 1]
           col.push({
             bg: val === 0 ? 'var(--line)' : `rgba(${r},${g},${b},${alpha})`,
@@ -64,7 +74,9 @@ export default function ContributionGraph() {
         }
         cells.push(col)
       }
-      setTotal(sum)
+      const [month, peak] = [...months].sort((a,b) => b[1] - a[1])[0]
+      const monthLabel = new Date(month + '-01T12:00:00').toLocaleString('en-US', {month:'short',year:'numeric'})
+      setStats({sum, recent, streak, peak, monthLabel})
       setWeeks(cells)
     }
 
@@ -128,7 +140,7 @@ export default function ContributionGraph() {
     }
   }, [])
 
-  if (!weeks) return <div className="cg" ref={ref} ><a href="https://github.com/Pradeeppilotdev">View activity on GitHub ↗</a></div>
+  if (!weeks || !stats) return <div className="cg" ref={ref} ><a href="https://github.com/Pradeeppilotdev">View activity on GitHub ↗</a></div>
 
   function showTip(cell, e) {
     setTip({ x: e.clientX, y: e.clientY, date: cell.date, count: cell.count })
@@ -139,8 +151,9 @@ export default function ContributionGraph() {
 
   return (
     <div className="cg" ref={ref}>
+      <div className="activity-main">
       <div className="cg-head">
-        <span className="cg-total">{total.toLocaleString()} contributions<span className="cg-src">over 53 weeks</span></span>
+        <span className="cg-total">{stats.sum.toLocaleString('en-US')} contributions<span className="cg-src">over 53 weeks</span></span>
       </div>
       <a href="https://github.com/Pradeeppilotdev">GitHub ↗</a>
       <div className="cg-grid" ref={node=>{if(node && !node.dataset.ready){node.scrollLeft=node.scrollWidth;node.dataset.ready='1'}}}>
@@ -165,6 +178,17 @@ export default function ContributionGraph() {
         ))}
       </div>
 
+      <div className="intensity">Less
+        <i style={{background:'var(--line)'}}/>
+        {LEVELS.map(alpha => <i key={alpha} style={{background:`rgba(${r},${g},${b},${alpha})`}}/>)}
+        More
+      </div>
+      </div>
+      <dl className="activity-stats">
+        <div><dt>Last 30 days</dt><dd>{stats.recent} contributions</dd></div>
+        <div><dt>Current streak</dt><dd>{stats.streak} {stats.streak === 1 ? 'day' : 'days'}</dd></div>
+        {stats.peak > 0 && <div><dt>Most active month</dt><dd>{stats.monthLabel} · {stats.peak}</dd></div>}
+      </dl>
       {tip &&
         (() => {
           const label = tip.count === 0 ? 'No contributions' : `${tip.count} contribution${tip.count === 1 ? '' : 's'}`

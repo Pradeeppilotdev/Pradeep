@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
 import { useTheme } from './ThemeProvider'
 
 const LAYERS = [
@@ -10,6 +11,8 @@ const LAYERS = [
 ]
 
 export default function CelestialBackground() {
+  const path = usePathname()
+  const reading = path.startsWith('/writing/')
   const canvasRef = useRef(null)
   const { theme } = useTheme()
 
@@ -113,6 +116,9 @@ export default function CelestialBackground() {
         ctx.fill()
       })
 
+      if (reading) return
+      ctx.save()
+      ctx.globalAlpha = width < 760 ? .24 : .46
       // celestial orbit motif
       const s = Math.min(width, height)
       const cx = width * 0.5
@@ -159,6 +165,7 @@ export default function CelestialBackground() {
       ctx.beginPath()
       ctx.arc(cx, cy, 3.4, 0, Math.PI * 2)
       ctx.fill()
+      ctx.restore()
     }
 
     const draw = (t, step = 1) => {
@@ -286,12 +293,13 @@ export default function CelestialBackground() {
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [theme])
+  }, [theme, reading])
 
   return (
     <div
       style={{
         position: 'fixed',
+        opacity: reading ? .16 : path === '/' ? 1 : .42,
         top: 0,
         left: 0,
         width: '100vw',

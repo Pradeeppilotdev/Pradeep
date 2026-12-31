@@ -1,5 +1,6 @@
 'use client'
 
+import './Portfolio.css'
 import { createContext, useContext, useEffect, useState } from 'react'
 
 const ThemeContext = createContext()

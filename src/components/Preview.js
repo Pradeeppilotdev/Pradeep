@@ -1,4 +1,5 @@
 'use client'
+import CopyButton from './CopyButton'
 import images from '@/data/images.json'
 import { useEffect, useRef, useState } from 'react'
 
@@ -9,6 +10,7 @@ export default function Preview({p, featured = false}) {
   const sizes = featured ? '(max-width: 760px) calc(100vw - 48px), (max-width: 900px) 85vw, (max-width: 1400px) 30vw, 390px' : '(max-width: 840px) 94vw, 744px'
   const modal = useRef(null)
   const player = useRef(null)
+  const [zoom,setZoom] = useState(null)
   const [step,setStep] = useState(0)
   const [run,setRun] = useState(0)
   const total = useDownloads(Boolean(p.command))
@@ -30,15 +32,19 @@ export default function Preview({p, featured = false}) {
     clip.play().catch(() => {})
   }
   const video = p.walkthrough || p.media?.video
-  if (p.command) return <button className="project-preview command-preview" onClick={()=>setRun(run+1)}>
+  if (p.command) return <div className="project-preview command-preview">
     <span className="npm-total" title={'Through ' + total.through}><b>{total.count.toLocaleString('en-US')}</b> npm downloads</span>
     <code key={run}>$ {p.command}</code>
-    <samp key={'result'+run}><span>− await findUnique(id) in loop</span><br/>+ findMany(ids) · batch read<br/><small>Replay example ↻</small></samp>
-  </button>
+    <samp key={'result'+run}><span>− await findUnique(id) in loop</span><br/>+ findMany(ids) · batch read</samp>
+    <div className="terminal-actions">
+      <button onClick={()=>setRun(run+1)}>Replay ↻</button>
+      <CopyButton text={p.command} label="Copy command"/>
+    </div>
+  </div>
   if (featured && p.slug === 'base-deployer') return (
     <a className="project-preview devices" href="/builds/base-deployer" aria-label="50+ users · Explore Base Deployer screenshots">
       {[1, 4].map(i => <img key={i} src={`/base-card-${i}.webp`} alt="" loading="lazy"/>)}
-      <span>50+ users</span>
+      <span>View screens ↗</span>
     </a>
   )
   if (!featured && p.media?.images?.length > 1) {
@@ -52,6 +58,14 @@ export default function Preview({p, featured = false}) {
       <div ref={gallery} tabIndex={0} role="region" aria-label={p.name + ' screenshots'} onScroll={e => setStep(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}>
         {slides.map((src,i) => <img key={src} {...(images[src] || {src})} sizes={sizes} loading={i ? 'lazy' : 'eager'} alt={p.name+' screenshot '+(i+1)}/>)}
       </div>
+      <button onClick={()=>{setZoom(Math.min(slides.length-1,Math.max(0,step)));modal.current.showModal()}}>Enlarge ⤢</button>
+      <dialog ref={modal} className="photo-dialog" onClose={()=>setZoom(null)} data-lenis-prevent aria-label={p.name+' screenshots'} onClick={e=>{if(e.target===modal.current) modal.current.close()}}>
+        <button onClick={()=>modal.current.close()}>Close ×</button>
+        <button onClick={()=>setZoom((zoom+slides.length-1)%slides.length)} aria-label="Previous enlarged screenshot">←</button>
+        <span>{zoom+1} / {slides.length}</span>
+        <button onClick={()=>setZoom((zoom+1)%slides.length)} aria-label="Next enlarged screenshot">→</button>
+        {zoom !== null && <img src={slides[zoom]} alt={p.name+' enlarged screenshot '+(zoom+1)}/>}
+      </dialog>
       <button onClick={()=>move(-1)} aria-label="Previous screenshot">←</button>
       <span>{step+1} / {slides.length}</span>
       <button onClick={()=>move(1)} aria-label="Next screenshot">→</button>
@@ -60,7 +74,7 @@ export default function Preview({p, featured = false}) {
   if (!video) return p.poster ? <img className="case-image" sizes={sizes} {...image} decoding="async" alt={p.name+' interface'}/> : null
   const stages=['Lock USDC','Verify proof','Release funds']
   return <>
-    <button className="project-preview film" onPointerEnter={playPreview} onPointerLeave={()=>teaser.current?.pause()} aria-label={'▶ Play demo · '+p.name} onClick={()=>{
+    <button className="project-preview film" onPointerEnter={playPreview} onPointerLeave={()=>teaser.current?.pause()} aria-label={(p.slug==='breakpoint' ? 'Watch the slider demo' : 'Play demo')+' · '+p.name} onClick={()=>{
       teaser.current?.pause()
       modal.current.showModal()
       player.current.play().catch(()=>{})
@@ -69,7 +83,7 @@ export default function Preview({p, featured = false}) {
         loading={featured && !p.walkthrough ? 'lazy' : 'eager'}
         fetchPriority={p.walkthrough ? 'high' : 'auto'}/>
       {featured && p.walkthrough && <video ref={teaser} aria-hidden="true" muted playsInline preload="none" src="/breakpoint-hover.mp4" onPlaying={e=>e.target.classList.add('playing')} onPause={e=>e.target.classList.remove('playing')}/>}
-      <span>▶ Play demo</span>
+      <span>▶ {p.slug==='breakpoint' ? 'Watch the slider demo' : 'Play demo'}</span>
     </button>
     <dialog ref={modal} data-lenis-prevent aria-label={p.name+' demo'} onClose={()=>player.current.pause()} onClick={e=>{if(e.target===modal.current) modal.current.close()}}>
       <button className="pill" onClick={()=>modal.current.close()}>Close ×</button>

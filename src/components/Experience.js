@@ -18,7 +18,7 @@ export default function Experience() {
     <div id="awards">
       <h2 className="section-label">Hackathons</h2>
       <article>
-        <small>Winner</small>
+        <small>1st place · Winner</small>
         <h3>Monad Web3 Hackathon</h3>
         <p>I designed and built a dashboard on Monad for the online competition.</p>
       </article>
