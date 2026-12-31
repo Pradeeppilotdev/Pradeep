@@ -47,6 +47,10 @@ jobs:
                await p.waitForTimeout(450)
                assert.equal(await p.locator('h1').count(),1,path)
                assert.equal(await p.locator('link[rel=canonical]').evaluate(e=>e.href),'https://pradeeppilot.xyz'+path,path)
+               if(path==='/' || path==='/builds/scale-audit') {
+                 const panel=p.locator('.command-preview')
+                 assert.ok(await panel.evaluate(el=>el.scrollHeight<=el.clientHeight+1 && el.scrollWidth<=el.clientWidth+1), 'Terminal clipping on '+path)
+               }
                assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth),path)
              }
              for(const theme of ['dark','light']){
@@ -91,12 +95,15 @@ jobs:
                assert.equal(await p.locator('.snippet').count(),2)
                await p.locator('.note-links a').first().click()
                await p.waitForURL('**/writing/shipping-a-cli')
+               await p.waitForLoadState('load')
+               await p.waitForTimeout(500)
                console.log('PASS',theme,'slider, graph, filters, gallery, writing')
              }
              const xml=await (await pages.request.get(url+'/sitemap.xml')).text()
              assert.equal((xml.match(/<lastmod>/g)||[]).length,19)
              const paths=Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g),m=>new URL(m[1]).pathname)
              assert.equal(new Set(paths).size,19)
+             await p.goto('about:blank')
              await p.emulateMedia({reducedMotion:'reduce'})
              await p.setViewportSize({width:mobile?320:920,height:800})
              for(const path of paths) await open(path)
@@ -129,7 +136,9 @@ jobs:
           done
           if [[ "$TARGET" == https://pradeeppilot.xyz ]]; then
             npm install --prefix /tmp/old lighthouse@12 --no-audit --no-fund
-            /tmp/old/node_modules/.bin/lighthouse "$TARGET/" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path=results/liveOld
+            for k in 1 2 3; do
+              /tmp/old/node_modules/.bin/lighthouse "$TARGET/" $flags --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output=html --output-path=results/liveOld$k
+            done
           fi
       - name: Summarize Lighthouse runs
         run: |
