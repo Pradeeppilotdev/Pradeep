@@ -332,7 +332,16 @@ const ParticleText = ({
       pointer.smoothX = pointer.x
       pointer.smoothY = pointer.y
 
-      if (reducedMotion) {
+      // Only assemble the lettering on the first landing in this tab.
+      const key = 'particle-intro:' + text
+      let settled = reducedMotion || gathering || !!location.hash ||
+        document.referrer.startsWith(location.origin + '/') ||
+        performance.getEntriesByType('navigation')[0]?.type === 'back_forward'
+      try {
+        settled ||= sessionStorage.getItem(key) === 'seen'
+        sessionStorage.setItem(key, 'seen')
+      } catch { /* Storage may be disabled. */ }
+      if (settled) {
         particles.forEach(particle => {
           particle.x = particle.targetX
           particle.y = particle.targetY
@@ -403,7 +412,7 @@ const ParticleText = ({
     const resizeObserver = new ResizeObserver(queueSample)
     resizeObserver.observe(container)
     intersectionObserver.observe(container)
-    sampleText()
+    // ResizeObserver also delivers the initial dimensions.
 
     return () => {
       buildId += 1
