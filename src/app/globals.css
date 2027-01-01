@@ -826,11 +826,8 @@ nav{position:fixed;inset:0 0 auto;z-index:25;padding:10px 0;background:color-mix
 @keyframes bloom{from{opacity:.3;scale:.75}}
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  @view-transition{navigation:auto}
-  ::view-transition-group(root){animation-duration:.22s}
   html[style*="--origin"]::view-transition-new(root){animation:circle .46s var(--ease)}
   html[style*="--origin"]::view-transition-old(root){animation:none}
-  .statement,.work-list,.study,.builds-content{animation:arrive .32s var(--ease) backwards}
   .theme-btn,.view-all,.pill,.work-links a{transition:translate .18s,scale .16s,background .2s,color .2s}
   button:active,a:active{scale:.97}
   .cg.is-in .cg-cell{animation:bloom .35s var(--delay) backwards}
@@ -1029,11 +1026,9 @@ html:has(dialog[open]){overflow:hidden}
 .rotate-line>span{position:absolute;bottom:100%;left:0}
 .contact-actions{display:flex;gap:10px;margin-top:24px}
 .contact-socials{margin-top:12px;gap:20px}
-@keyframes pageSlide{from{opacity:.86;translate:0 12px}}
 @keyframes rotateLine{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes shinePass{from{background-position:150% 50%}to{background-position:-50% 50%}}
 @media(prefers-reduced-motion:no-preference){
-  .page-enter{animation:pageSlide .48s var(--ease)}
   .rotate-line:has(span){animation:rotateLine .46s cubic-bezier(.2,.85,.3,1.03)}
   .feat-card{transition:transform .36s var(--ease)}
   .shiny-text{background:linear-gradient(120deg,var(--shine-base) 35%,var(--shine-highlight) 50%,var(--shine-base) 65%) 150% 50%/200% auto;background-clip:text;color:transparent;animation:shinePass var(--shine-speed) linear infinite}
