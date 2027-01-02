@@ -30,19 +30,23 @@
   filter: grayscale(1);
   transition: filter .55s, transform .65s var(--ease);
 }
-.portrait-orbit::before, .portrait-orbit::after {
+.portrait-orbit::before {
   content: '';
   position: absolute;
   inset: -3%;
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
 }
-.portrait-orbit::after {
+.portrait-rocket {
+  position: absolute;
   inset: 50% auto auto 50%;
-  width: 8px;
-  height: 8px;
-  margin: -4px;
-  background: var(--accent);
+  width: clamp(22px, 12cqw, 28px);
+  height: auto;
+  translate: -50% -50%;
+  color: var(--accent);
+  background: var(--bg);
+  border-radius: 50%;
+  pointer-events: none;
   transform: rotate(-40deg) translateX(53cqw);
   transition: transform .8s var(--ease);
 }
@@ -68,5 +72,5 @@
   }
   .portrait[data-tracking] .portrait-orbit { transform: translate(var(--dx), var(--dy)); }
   .portrait[data-tracking] img { transform: scale(1.07); filter: grayscale(0); }
-  .portrait[data-tracking] .portrait-orbit::after { transform: rotate(70deg) translateX(53cqw); }
+  .portrait[data-tracking] .portrait-rocket { transform: rotate(-150deg) translateX(53cqw); }
 }

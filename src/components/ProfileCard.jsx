@@ -25,6 +25,10 @@ export default function ProfileCard({ name, title, avatarUrl }) {
       <figure>
         <div className="portrait-orbit">
           <img src={avatarUrl} width="512" height="512" alt="" decoding="async" />
+          <svg className="portrait-rocket" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path fillRule="evenodd" d="M12 1Q6 6 8.5 17h7Q18 6 12 1ZM12 7a2 2 0 1 0 0 4 2 2 0 1 0 0-4Z" />
+            <path d="M7 11Q3 14 4 20l3.5-3ZM17 11q4 3 3 9l-3.5-3ZM10 18.5h4L12 23Z" />
+          </svg>
         </div>
         <figcaption>{name}<span>{title}</span></figcaption>
       </figure>
