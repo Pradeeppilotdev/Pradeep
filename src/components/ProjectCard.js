@@ -1,8 +1,11 @@
 'use client'
-import PriceSlider from './PriceSlider'
+import { lazy, Suspense, useState } from 'react'
 
 import TiltCard from '@/components/TiltCard'
 import Preview from './Preview'
+
+const loadSlider = () => import('./PriceSlider')
+const PriceSlider = lazy(loadSlider)
 
 function ProjectLogo({ name }) {
   if (name === 'ArcZK') {
@@ -33,6 +36,7 @@ function ProjectLinks({ links }) {
 }
 
 export default function ProjectCard({ p }) {
+  const [requested, setRequested] = useState(false)
   return (
     <TiltCard className="feat-card">
       <div className="feat-card-top">
@@ -49,8 +53,8 @@ export default function ProjectCard({ p }) {
       </h3>
       <p className="work-tagline">{p.tagline}</p>
       <p className="work-desc">{p.desc}</p>
-      <details><summary>{p.slug === 'breakpoint' ? 'Try the slider' : 'Technical details'}</summary>
-        {p.slug === 'breakpoint' && <PriceSlider/>}<p className="work-highlight">{p.highlight}</p></details>
+      <details onToggle={event => { if (event.currentTarget.open) setRequested(true) }}><summary onFocus={p.slug === 'breakpoint' ? loadSlider : undefined} onPointerEnter={p.slug === 'breakpoint' ? loadSlider : undefined}>{p.slug === 'breakpoint' ? 'Try the slider' : 'Technical details'}</summary>
+        {p.slug === 'breakpoint' && requested && <Suspense fallback={<p>Loading slider…</p>}><PriceSlider/></Suspense>}<p className="work-highlight">{p.highlight}</p></details>
       <div className="work-tags">
         {p.tags.map(tag => <span key={tag}>{tag}</span>)}
       </div>
