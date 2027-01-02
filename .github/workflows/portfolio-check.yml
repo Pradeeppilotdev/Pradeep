@@ -74,7 +74,7 @@ jobs:
                      if(getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)')throw Error('rocket background')
                      return Math.abs(Math.hypot(r.x+r.width/2-o.x-o.width/2,r.y+r.height/2-o.y-o.height/2)-o.width*.53)
                    })
-                   assert(error<2,'distance from ring '+error)
+                   assert(error<1,'distance from ring '+error)
                  }
                  await onRing()
                  const box=await rocket.boundingBox(), frame=await card.boundingBox()
@@ -91,7 +91,8 @@ jobs:
                    for(let sample=0;sample<4;sample++){await p.waitForTimeout(55);await onRing()}
                    const mid=await angle()
                    assert(mid < -40 && mid > -150)
-                   await p.waitForTimeout(850)
+                   for(let step=0;step<5;step++){await p.waitForTimeout(100);await onRing()}
+                   await p.waitForTimeout(350)
                    assert.equal(await angle(),-150)
                    await onRing()
                    await p.mouse.move(5,5)
