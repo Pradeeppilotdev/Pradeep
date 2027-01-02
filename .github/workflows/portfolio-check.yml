@@ -61,6 +61,11 @@ jobs:
                await p.locator('#content:focus').waitFor({state:'attached',timeout:2500})
                if(theme==='light') await p.locator('.theme-btn').click()
                await p.waitForTimeout(850)
+               const poster=p.locator('.film img').first()
+               assert.equal(await poster.getAttribute('loading'),'eager')
+               assert.equal(await poster.getAttribute('fetchpriority'),'high')
+               assert.equal(await p.locator('.film video').first().getAttribute('preload'),'none')
+               console.log('Stylesheets',await p.locator('link[rel=stylesheet]').count())
                assert.equal(await p.locator('html').evaluate(e=>e.classList.contains('dark')),theme==='dark')
                await p.getByRole('link',{name:/^View screens/}).waitFor()
                const boxes=await p.locator('.hero-actions a').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()))
@@ -154,7 +159,7 @@ jobs:
           JS
       - name: Test deployed pages
         env:
-          TARGET: https://pradeeppilot.xyz
+          TARGET: https://1f2a074a.pradeep-cyk.pages.dev
           DEVICE: ${{ matrix.device }}
         run: |
           set -o pipefail
