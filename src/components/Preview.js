@@ -111,8 +111,8 @@ export default function Preview({p, featured = false}) {
       player.current.play().catch(()=>{})
     }}>
       <img {...image} sizes={sizes} decoding="async" alt=""
-        loading={featured ? 'lazy' : 'eager'}
-        fetchPriority={featured ? 'low' : 'auto'}/>
+        loading={featured && p.slug !== 'breakpoint' ? 'lazy' : 'eager'}
+        fetchPriority={p.slug === 'breakpoint' ? 'high' : featured ? 'low' : 'auto'}/>
       {featured && p.walkthrough && <video ref={teaser} aria-hidden="true" muted playsInline preload="none" src="/breakpoint-hover.mp4" onPlaying={e=>e.target.classList.add('playing')} onPause={e=>e.target.classList.remove('playing')}/>}
       <span>▶ {p.slug==='breakpoint' ? 'Watch the slider demo' : 'Play demo'}</span>
     </button>
